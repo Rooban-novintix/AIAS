@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Services Catalog — Pharma, Medtech & Regulated Industries</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-2: #0f1f38;
+    --navy-3: #162844;
+    --teal: #1DB97A;
+    --teal-dim: #16a369;
+    --teal-glow: rgba(29,185,122,0.12);
+    --teal-glow2: rgba(29,185,122,0.06);
+    --white: #ffffff;
+    --off: #F7F6F4;
+    --border: #E8E6E2;
+    --border2: rgba(255,255,255,0.07);
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --muted2: #9CA3AF;
+    --blue: #3B82F6;
+    --amber: #F59E0B;
+    --purple: #8B5CF6;
+    --coral: #EF6C5E;
+    --sidebar-w: 300px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--off); color: var(--text); display: flex; }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    background: var(--navy);
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border2);
+    scrollbar-width: thin;
+    scrollbar-color: var(--navy-3) transparent;
+  }
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-track { background: transparent; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--navy-3); border-radius: 4px; }
+
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .sidebar-logo .logo-mark {
+    width: 32px; height: 32px; background: var(--teal);
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+  }
+  .sidebar-logo .logo-mark svg { width: 18px; height: 18px; fill: var(--navy); }
+  .sidebar-logo h1 {
+    font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--white); letter-spacing: 0.03em; line-height: 1.4;
+  }
+  .sidebar-logo p { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+
+  .sidebar-search {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border2);
+  }
+  .sidebar-search input {
+    width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 8px 12px 8px 34px; font-size: 12px;
+    color: var(--white); font-family: 'DM Sans', sans-serif; outline: none;
+    transition: border-color .2s;
+  }
+  .sidebar-search input::placeholder { color: rgba(255,255,255,0.3); }
+  .sidebar-search input:focus { border-color: rgba(29,185,122,0.5); }
+  .sidebar-search .search-wrap { position: relative; }
+  .sidebar-search .s-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    width: 14px; height: 14px; opacity: 0.3;
+  }
+
+  .cat-group { border-bottom: 1px solid var(--border2); }
+  .cat-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 16px; cursor: pointer; transition: background .15s;
+    user-select: none;
+  }
+  .cat-header:hover { background: rgba(255,255,255,0.04); }
+  .cat-header.open { background: rgba(29,185,122,0.06); }
+  .cat-left { display: flex; align-items: center; gap: 10px; }
+  .cat-icon {
+    width: 28px; height: 28px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px;
+  }
+  .ci-1 { background: rgba(59,130,246,0.15); color: #60A5FA; }
+  .ci-2 { background: rgba(139,92,246,0.15); color: #A78BFA; }
+  .ci-3 { background: rgba(29,185,122,0.15); color: var(--teal); }
+  .ci-4 { background: rgba(245,158,11,0.15); color: #FCD34D; }
+  .ci-5 { background: rgba(239,108,94,0.15); color: #FCA5A5; }
+  .cat-name { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: 0.04em; line-height: 1.3; }
+  .cat-count { font-size: 10px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); padding: 2px 7px; border-radius: 10px; }
+  .cat-chevron { font-size: 12px; color: rgba(255,255,255,0.3); transition: transform .25s; }
+  .cat-header.open .cat-chevron { transform: rotate(180deg); color: var(--teal); }
+
+  .cat-services { display: none; }
+  .cat-services.open { display: block; }
+  .svc-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 16px 9px 54px; cursor: pointer;
+    transition: background .15s; border-left: 2px solid transparent;
+  }
+  .svc-item:hover { background: rgba(255,255,255,0.04); }
+  .svc-item.active {
+    background: var(--teal-glow);
+    border-left-color: var(--teal);
+  }
+  .svc-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.2); flex-shrink: 0; transition: background .15s; }
+  .svc-item.active .svc-dot { background: var(--teal); }
+  .svc-name { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.4; transition: color .15s; }
+  .svc-item:hover .svc-name, .svc-item.active .svc-name { color: var(--white); }
+
+  .sidebar-footer {
+    margin-top: auto; padding: 16px; border-top: 1px solid var(--border2);
+  }
+  .sidebar-footer p { font-size: 10px; color: rgba(255,255,255,0.2); line-height: 1.6; }
+
+  /* ── MAIN PANEL ── */
+  #main {
+    flex: 1; height: 100vh; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+  }
+  #main::-webkit-scrollbar { width: 6px; }
+  #main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* EMPTY STATE */
+  #empty-state {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100vh; padding: 40px; text-align: center;
+  }
+  .empty-orb {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(29,185,122,0.15), rgba(59,130,246,0.1));
+    border: 1px solid rgba(29,185,122,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; margin-bottom: 24px;
+  }
+  #empty-state h2 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  #empty-state p { font-size: 14px; color: var(--muted); max-width: 360px; line-height: 1.6; }
+  .empty-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 20px; }
+  .empty-chip {
+    font-size: 11px; padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--white); color: var(--muted);
+  }
+
+  /* DETAIL PANEL */
+  #detail-panel { display: none; animation: fadeSlide .35s ease; padding: 0 0 60px; }
+  @keyframes fadeSlide { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+
+  .detail-hero {
+    background: var(--navy); padding: 36px 40px 32px;
+    position: relative; overflow: hidden;
+  }
+  .detail-hero::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,185,122,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .hero-breadcrumb { font-size: 11px; color: rgba(255,255,255,0.35); margin-bottom: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .hero-breadcrumb span { color: var(--teal); }
+  .hero-title { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.2; }
+  .hero-desc { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; max-width: 600px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .hero-tag { font-size: 10px; padding: 3px 10px; border-radius: 20px; font-weight: 500; letter-spacing: 0.03em; border: 1px solid rgba(29,185,122,0.3); color: var(--teal); background: rgba(29,185,122,0.08); }
+
+  /* METRICS */
+  .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-bottom: 32px; }
+  .metric-card { background: var(--white); padding: 20px 22px; }
+  .metric-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .metric-lbl { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* SECTIONS */
+  .section { padding: 0 40px; margin-bottom: 36px; }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2);
+    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* WORKFLOW */
+  .workflow-steps { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding-bottom: 4px; }
+  .wf-step {
+    flex: 1; min-width: 110px; background: var(--white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 14px; text-align: center; position: relative;
+    transition: border-color .2s, transform .2s;
+  }
+  .wf-step:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .wf-step + .wf-step { margin-left: 24px; }
+  .wf-step + .wf-step::before {
+    content: ''; position: absolute; left: -17px; top: 50%; transform: translateY(-50%);
+    width: 10px; height: 10px; background: var(--border);
+    clip-path: polygon(0 25%, 60% 25%, 60% 0, 100% 50%, 60% 100%, 60% 75%, 0 75%);
+  }
+  .wf-num {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--teal-glow);
+    border: 1px solid rgba(29,185,122,0.3); color: var(--teal);
+    font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px;
+  }
+  .wf-name { font-size: 11px; font-weight: 500; color: var(--text); line-height: 1.4; }
+  .wf-sub { font-size: 10px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  /* MODULES */
+  .modules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .mod-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; transition: border-color .2s, box-shadow .2s;
+  }
+  .mod-card:hover { border-color: rgba(29,185,122,0.4); box-shadow: 0 2px 12px rgba(29,185,122,0.08); }
+  .mod-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .mod-icon-wrap {
+    width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .mod-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .mod-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .mod-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .tag { font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 500; }
+  .tg-blue { background: #EFF6FF; color: #1D4ED8; }
+  .tg-teal { background: #ECFDF5; color: #065F46; }
+  .tg-amber { background: #FFFBEB; color: #92400E; }
+  .tg-purple { background: #F5F3FF; color: #5B21B6; }
+  .tg-coral { background: #FFF1F0; color: #9B1C1C; }
+  .tg-gray { background: #F9FAFB; color: #374151; border: 1px solid #E5E7EB; }
+
+  /* STANDARDS */
+  .standards-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .std-pill {
+    font-size: 11px; padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--white); color: var(--muted);
+    transition: border-color .2s, color .2s;
+  }
+  .std-pill:hover { border-color: var(--teal); color: var(--teal); }
+
+  /* DELIVERY */
+  .delivery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .del-card {
+    background: var(--off); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px; transition: border-color .2s;
+  }
+  .del-card:hover { border-color: rgba(29,185,122,0.35); }
+  .del-icon { font-size: 20px; margin-bottom: 8px; }
+  .del-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .del-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* CLIENT PROFILE */
+  .clients-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .client-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; font-size: 12px; color: var(--muted); line-height: 1.5;
+    transition: border-color .2s;
+  }
+  .client-item:hover { border-color: rgba(29,185,122,0.3); }
+  .client-check { width: 18px; height: 18px; border-radius: 50%; background: var(--teal-glow); border: 1px solid rgba(29,185,122,0.3); color: var(--teal); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; margin-top: 1px; }
+
+  /* SEARCH HIGHLIGHT */
+  .highlight { background: rgba(29,185,122,0.2); border-radius: 2px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    :root { --sidebar-w: 240px; }
+    .modules-grid, .clients-list, .delivery-grid { grid-template-columns: 1fr; }
+    .metrics-row { grid-template-columns: repeat(2, 1fr); }
+    .detail-hero { padding: 24px 24px 20px; }
+    .section { padding: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 20 20"><path d="M10 2L3 7v6l7 5 7-5V7L10 2zm0 2.5L15.5 8v4L10 15.5 4.5 12V8L10 4.5z"/></svg>
+    </div>
+    <h1>AI As Services Catalog</h1>
+    <p>Pharma, Medtech & Regulated Industries</p>
+  </div>
+
+  <div class="sidebar-search">
+    <div class="search-wrap">
+      <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchBox" placeholder="Search services…" oninput="filterSearch(this.value)"/>
+    </div>
+  </div>
+
+  <div id="cat-list"></div>
+
+  <div class="sidebar-footer">
+    <p>26 AI services across 5 categories.<br/>Click any service to view full details.</p>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+  <div id="empty-state">
+    <div class="empty-orb">🧬</div>
+    <h2>AI Services Catalog</h2>
+    <p>Select any service from the sidebar to explore its full scope, modules, regulatory standards, and delivery model.</p>
+    <div class="empty-chips">
+      <span class="empty-chip">📁 5 Categories</span>
+      <span class="empty-chip">⚙️ 26 AI Services</span>
+      <span class="empty-chip">🏥 Pharma & Medtech</span>
+      <span class="empty-chip">✅ Regulated Industries</span>
+    </div>
+  </div>
+  <div id="detail-panel"></div>
+</main>
+
+<script>
+const CATALOG = [
+  {
+    id: "cat1",
+    name: "Data Migration & Modernization",
+    icon: "🗄️",
+    iconClass: "ci-1",
+    services: [
+      {
+        id: "s1",
+        name: "EHR/EMR Data Migration",
+        desc: "AI-assisted migration of legacy electronic health and medical records to modern cloud-native platforms with full data integrity validation, FHIR transformation, and zero compliance violations.",
+        tags: ["FHIR R4", "HIPAA", "HL7", "Cloud Migration"],
+        metrics: [
+          { val: "99.9%", lbl: "Data integrity guarantee" },
+          { val: "40M+", lbl: "Patient records migrated" },
+          { val: "0", lbl: "Compliance violations on record" },
+          { val: "6 months", lbl: "Average migration timeline" }
+        ],
+        workflow: [
+          { name: "Discovery", sub: "Inventory all source systems & data" },
+          { name: "Profiling", sub: "Data quality & mapping analysis" },
+          { name: "Transform", sub: "FHIR/HL7 conversion & cleansing" },
+          { name: "Validate", sub: "UAT, reconciliation & QA" },
+          { name: "Cutover", sub: "Go-live with rollback plan" },
+          { name: "Hypercare", sub: "Post-migration support & monitoring" }
+        ],
+        modules: [
+          { icon: "🔍", color: "#EFF6FF", name: "Data Discovery & Profiling", desc: "AI scans source EMR systems (Epic, Cerner, Meditech, Allscripts) to build a complete data inventory — identifying duplicate records, referential integrity issues, and data quality gaps before migration begins.", tags: ["tg-blue", "tg-blue", "tg-gray"], tagNames: ["Epic", "Cerner", "Meditech"] },
+          { icon: "🔄", color: "#ECFDF5", name: "FHIR/HL7 Transformation Engine", desc: "Automated conversion of legacy HL7 v2/v3 messages and proprietary EMR schemas to FHIR R4 resources using ML-trained mapping models, covering patient demographics, encounters, observations, medications, and clinical documents.", tags: ["tg-teal", "tg-teal", "tg-teal"], tagNames: ["HL7 v2/v3", "FHIR R4", "SNOMED CT"] },
+          { icon: "✅", color: "#ECFDF5", name: "Validation & Integrity Engine", desc: "Automated reconciliation comparing source-to-target record counts, field-level accuracy, and referential integrity. Generates a comprehensive Migration Validation Report signed off for compliance use.", tags: ["tg-teal", "tg-gray"], tagNames: ["HIPAA", "Reconciliation Report"] },
+          { icon: "📋", color: "#FFFBEB", name: "Audit Trail & Chain of Custody", desc: "Every data transformation is logged with before/after values, transformation rules applied, timestamp, and responsible agent — providing a tamper-proof audit trail for regulatory and legal defensibility.", tags: ["tg-amber", "tg-amber"], tagNames: ["21 CFR Part 11", "GDPR"] },
+          { icon: "🏥", color: "#F5F3FF", name: "Clinical Terminology Mapping", desc: "AI-powered standardization of clinical codes across ICD-10, SNOMED CT, LOINC, and RxNorm — reconciling terminology inconsistencies that accumulate across years of clinical data entry.", tags: ["tg-purple", "tg-purple", "tg-purple"], tagNames: ["ICD-10", "LOINC", "RxNorm"] },
+          { icon: "🎓", color: "#FFF1F0", name: "Training & Hypercare", desc: "Post-migration structured training for clinical informatics teams, 90-day hypercare monitoring with real-time dashboards, and documented runbooks for ongoing data governance.", tags: ["tg-coral", "tg-gray"], tagNames: ["Change Management", "Runbooks"] }
+        ],
+        standards: ["HL7 FHIR R4", "HL7 v2/v3", "HIPAA", "21 CFR Part 11", "GDPR", "IHE Profiles", "SNOMED CT", "ICD-10-CM", "LOINC", "RxNorm", "CCD/CDA"],
+        delivery: [
+          { icon: "🏢", title: "Managed Migration Service", desc: "End-to-end managed: we handle all tooling, transformation, and validation. You review and approve at key milestones." },
+          { icon: "🔌", title: "Hybrid (Tool + Consulting)", desc: "Your IT team runs migration using our AI-powered tooling; our engineers provide architecture guidance and QA oversight." },
+          { icon: "📦", title: "Turnkey Platform License", desc: "Deploy our migration platform on your infrastructure for ongoing migrations, M&A integrations, and system upgrades." }
+        ],
+        clients: [
+          "Hospitals and health systems moving to Epic, Oracle Health, or Meditech Expanse",
+          "Pharma companies consolidating patient-level databases post clinical trial",
+          "Health systems integrating acquired clinic or hospital EMR data",
+          "Payers migrating member data during system modernization programs"
+        ]
+      },
+      {
+        id: "s2",
+        name: "LIMS/LIS System Migration",
+        desc: "Validated migration of laboratory information and management system data with full ALCOA+ compliance, complete chain of custody, and automated IQ/OQ/PQ documentation for GxP environments.",
+        tags: ["ALCOA+", "GAMP 5", "21 CFR Part 11", "ISO 17025"],
+        metrics: [
+          { val: "ALCOA+", lbl: "Full compliance guaranteed" },
+          { val: "100%", lbl: "Chain of custody maintained" },
+          { val: "<2hr", lbl: "System downtime at cutover" },
+          { val: "Auto", lbl: "IQ/OQ/PQ documentation generated" }
+        ],
+        workflow: [
+          { name: "Inventory", sub: "Catalog all lab data & metadata" },
+          { name: "Classify", sub: "GxP vs non-GxP data segmentation" },
+          { name: "Map & Script", sub: "Write & validate migration scripts" },
+          { name: "IQ/OQ/PQ", sub: "Validation protocol execution" },
+          { name: "Go-live", sub: "Cutover with parallel run" },
+          { name: "Archive", sub: "Legacy system decommission" }
+        ],
+        modules: [
+          { icon: "🔬", color: "#EFF6FF", name: "Lab Data Profiling & Classification", desc: "Automated profiling of all LIMS/LIS data objects: test results, instrument runs, sample logs, method parameters, and stability data. Classifies GxP-critical vs non-critical datasets for risk-tiered migration planning.", tags: ["tg-blue", "tg-gray"], tagNames: ["GxP Classification", "Risk-tiered"] },
+          { icon: "⚖️", color: "#ECFDF5", name: "ALCOA+ Compliance Engine", desc: "Ensures all migrated data satisfies ALCOA+ principles (Attributable, Legible, Contemporaneous, Original, Accurate, Complete, Consistent, Enduring, Available). Flags and remediates any data integrity gaps before migration.", tags: ["tg-teal", "tg-teal"], tagNames: ["ALCOA+", "Data Integrity"] },
+          { icon: "📄", color: "#FFFBEB", name: "IQ/OQ/PQ Automation", desc: "AI generates Installation Qualification, Operational Qualification, and Performance Qualification protocols and execution records for the target LIMS system — reducing validation effort by up to 65%.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["GAMP 5", "IQ/OQ/PQ", "Validation"] },
+          { icon: "🧪", color: "#F5F3FF", name: "Method & SOP Migration", desc: "Structured migration of analytical methods, standard operating procedures, and instrument configurations from legacy LIMS to the target system with full version history and approval workflow reconstruction.", tags: ["tg-purple", "tg-gray"], tagNames: ["SOP Migration", "Version Control"] },
+          { icon: "🔗", color: "#FFF1F0", name: "Chain of Custody Tracker", desc: "Immutable log tracking every data object from source extraction through transformation, loading, and validation sign-off — providing regulators with a complete, unbroken chain of custody for all lab records.", tags: ["tg-coral", "tg-coral"], tagNames: ["FDA", "21 CFR 11"] }
+        ],
+        standards: ["ALCOA+", "21 CFR Part 11", "EU Annex 11", "ISO 17025", "USP <1058>", "GAMP 5", "ICH Q2(R1)", "EudraLex Vol. 4", "FDA Data Integrity Guidance"],
+        delivery: [
+          { icon: "✅", title: "Validated Migration Service", desc: "Full GxP-validated migration with complete IQ/OQ/PQ package, risk assessment, and validation summary report included." },
+          { icon: "🔧", title: "Platform Migration Support", desc: "We migrate your data while your vendor (LabWare, LABVANTAGE, Thermo SampleManager) handles the system setup. We bridge the gap." },
+          { icon: "📑", title: "Regulatory Package Only", desc: "Your team runs migration; we produce the complete regulatory documentation package — validation protocols, risk assessments, and VSR." }
+        ],
+        clients: [
+          "QC labs migrating from legacy LIMS to LabWare, LABVANTAGE, or SampleManager",
+          "Bioanalytical labs supporting clinical trials under FDA/EMA oversight",
+          "Stability testing labs migrating long-term study data with full lineage",
+          "CDMOs modernizing their laboratory infrastructure for new clients"
+        ]
+      },
+      {
+        id: "s3",
+        name: "Clinical Trial Data Migration",
+        desc: "CDISC-compliant migration of historical clinical trial datasets from legacy EDC systems and paper records to submission-ready SDTM/ADaM formats, enabling faster regulatory submissions and asset in-licensing.",
+        tags: ["CDISC SDTM", "ADaM", "Define-XML", "FDA Ready"],
+        metrics: [
+          { val: "CDISC", lbl: "100% compliant output format" },
+          { val: "50%", lbl: "Faster data review at submission" },
+          { val: "100%", lbl: "Dataset-to-source traceability" },
+          { val: "0", lbl: "Data loss across all migrations" }
+        ],
+        workflow: [
+          { name: "Protocol Review", sub: "Understand study design & endpoints" },
+          { name: "Dataset Map", sub: "Legacy to SDTM variable mapping" },
+          { name: "CDISC Transform", sub: "Automated SDTM/ADaM creation" },
+          { name: "Validate", sub: "Pinnacle 21 & FDA conformance" },
+          { name: "SDRG/ADRG", sub: "Reviewer guide auto-generation" },
+          { name: "Archive", sub: "Submission package & long-term archive" }
+        ],
+        modules: [
+          { icon: "🗂️", color: "#EFF6FF", name: "SDTM/ADaM Transformation Engine", desc: "Automated mapping and transformation of legacy EDC data (Medidata Rave, Oracle InForm, paper CRFs) to CDISC SDTM 3.3 and ADaM 2.1 datasets using AI-learned mapping models trained on 500+ historical trial transformations.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["SDTM 3.3", "ADaM 2.1", "Define-XML"] },
+          { icon: "📊", color: "#ECFDF5", name: "Pinnacle 21 Validation", desc: "Automated execution of Pinnacle 21 Community and Enterprise validation rules against generated datasets, with AI-assisted remediation suggestions for each finding — reducing manual review cycles significantly.", tags: ["tg-teal", "tg-teal"], tagNames: ["Pinnacle 21", "FDA Conformance"] },
+          { icon: "📝", color: "#FFFBEB", name: "SDRG & ADRG Generation", desc: "AI auto-generates the Study Data Reviewer's Guide and Analysis Data Reviewer's Guide, including dataset descriptions, variable derivations, and special considerations — essential companion documents for FDA submission.", tags: ["tg-amber", "tg-amber"], tagNames: ["SDRG", "ADRG"] },
+          { icon: "🏺", color: "#F5F3FF", name: "Legacy Data Archaeology", desc: "Specialized extraction and reconstruction of data from obsolete EDC formats, paper CRF images (via OCR + NLP), SAS transport files, and custom flat-file formats that predate modern standards.", tags: ["tg-purple", "tg-gray"], tagNames: ["OCR/NLP", "SAS XPT"] },
+          { icon: "📦", color: "#FFF1F0", name: "Submission-ready Packaging", desc: "Assembles the complete clinical data package per FDA or EMA specifications: SDTM + ADaM datasets, Define-XML, reviewer guides, analysis programs, and validation reports in the required eCTD Module 5 structure.", tags: ["tg-coral", "tg-coral"], tagNames: ["eCTD Module 5", "FDA/EMA"] }
+        ],
+        standards: ["CDISC SDTM 3.3", "CDISC ADaM 2.1", "CDISC CDASH", "FDA Study Data Standards", "Define-XML 2.1", "ICH E3", "ICH E9", "ICH E6(R2)", "Pinnacle 21", "SAS Transport (XPT)"],
+        delivery: [
+          { icon: "🔬", title: "Full-service Migration", desc: "We handle all mapping, transformation, validation, and reviewer guide generation — delivering a submission-ready package." },
+          { icon: "🛠️", title: "Tooling + Validation", desc: "License our CDISC transformation platform for your data management team, with our SMEs providing oversight and QC." },
+          { icon: "📋", title: "Submission Package Only", desc: "Your team provides SDTM/ADaM datasets; we add SDRG/ADRG, Define-XML, and final Pinnacle 21 validation report." }
+        ],
+        clients: [
+          "Pharma companies with legacy trial archives from discontinued or acquired programs",
+          "CROs preparing historical data for NDA, BLA, or MAA dossier compilation",
+          "Biotech companies in-licensing assets with historical clinical data",
+          "Companies responding to FDA requests for standardized clinical datasets"
+        ]
+      },
+      {
+        id: "s4",
+        name: "Medical Device Data Integration",
+        desc: "Connect heterogeneous medical device outputs — wearables, imaging systems, diagnostic equipment, and implantables — to EHRs, analytics platforms, and post-market surveillance systems via standardized interfaces.",
+        tags: ["HL7 FHIR", "DICOM", "UDI", "MDR Article 83"],
+        metrics: [
+          { val: "Real-time", lbl: "Data stream integration" },
+          { val: "99.5%", lbl: "Platform uptime SLA" },
+          { val: "50+", lbl: "Device types supported" },
+          { val: "UDI", lbl: "Registry compliant output" }
+        ],
+        workflow: [
+          { name: "Inventory", sub: "Device fleet & protocol audit" },
+          { name: "Assess", sub: "Connectivity & data format analysis" },
+          { name: "Build", sub: "Custom connector development" },
+          { name: "Test", sub: "Integration & load testing" },
+          { name: "Deploy", sub: "Live integration with monitoring" },
+          { name: "Monitor", sub: "Ongoing data quality & alerts" }
+        ],
+        modules: [
+          { icon: "🔌", color: "#EFF6FF", name: "Device Data Connectors", desc: "Pre-built and custom connectors for leading device protocols including HL7 FHIR, DICOM, IEEE 11073, Bluetooth LE medical profiles, and proprietary OEM protocols — enabling plug-and-play integration for both legacy and modern devices.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["FHIR", "DICOM", "IEEE 11073"] },
+          { icon: "🏷️", color: "#ECFDF5", name: "UDI Registry Integration", desc: "Automatic capture and verification of Unique Device Identifiers against FDA GUDID and EUDAMED databases — enabling compliant device tracking from point-of-care through post-market surveillance.", tags: ["tg-teal", "tg-teal"], tagNames: ["FDA GUDID", "EUDAMED"] },
+          { icon: "📡", color: "#FFFBEB", name: "Post-Market Data Feed", desc: "Structured pipeline that routes device performance data, usage metrics, and patient outcomes from integration layer to post-market surveillance systems — supporting EU MDR Article 83 PMCF requirements.", tags: ["tg-amber", "tg-amber"], tagNames: ["EU MDR", "PMCF"] },
+          { icon: "📈", color: "#F5F3FF", name: "Device Performance Dashboard", desc: "Real-time operational dashboard tracking device connectivity status, data throughput, error rates, and anomaly alerts across entire device fleet — with drill-down to individual device-level analytics.", tags: ["tg-purple", "tg-gray"], tagNames: ["Real-time", "Fleet Management"] },
+          { icon: "🚨", color: "#FFF1F0", name: "Anomaly Detection Layer", desc: "ML models trained on device-specific baseline behavior patterns that flag data outliers, transmission failures, and clinical value anomalies — enabling early detection of device malfunction or patient safety signals.", tags: ["tg-coral", "tg-coral"], tagNames: ["ML Models", "Safety Signals"] }
+        ],
+        standards: ["HL7 FHIR R4", "DICOM 3.0", "IEEE 11073", "UDI (FDA/EUDAMED)", "EU MDR 2017/745", "IHE DEV", "ISO 13485", "Bluetooth SIG Medical", "GS1 Healthcare"],
+        delivery: [
+          { icon: "☁️", title: "Integration Platform as a Service", desc: "Managed cloud integration hub handling all device-to-system data flows with 99.5% SLA, monitoring, and 24/7 support." },
+          { icon: "🔧", title: "Custom Connector Development", desc: "Bespoke connector engineering for proprietary OEM protocols, legacy serial interfaces, and non-standard device outputs." },
+          { icon: "👁️", title: "Embedded Monitoring", desc: "Deploy our anomaly detection and performance monitoring layer on top of your existing integration middleware." }
+        ],
+        clients: [
+          "Medtech OEMs building connected product ecosystems and digital health solutions",
+          "Hospital systems managing large medical device fleets across multiple facilities",
+          "Post-market surveillance teams needing real-world device performance data",
+          "Clinical trial sponsors integrating wearable and remote monitoring data"
+        ]
+      },
+      {
+        id: "s5",
+        name: "Regulatory Submission Archive Migration",
+        desc: "Transform paper-based, CD-ROM, and legacy electronic regulatory submission archives into validated, searchable, eCTD-structured digital repositories ready for ingestion into modern document management systems.",
+        tags: ["eCTD", "Veeva Vault", "ICH M4", "21 CFR Part 11"],
+        metrics: [
+          { val: "100%", lbl: "Document traceability maintained" },
+          { val: "eCTD v4.0", lbl: "Ready output format" },
+          { val: "5+", lbl: "Major DMS platforms supported" },
+          { val: "All", lbl: "Submission metadata preserved" }
+        ],
+        workflow: [
+          { name: "Assessment", sub: "Archive scope & format inventory" },
+          { name: "Classify", sub: "AI document classification" },
+          { name: "Metadata", sub: "Extraction & enrichment" },
+          { name: "eCTD Map", sub: "Module structure assignment" },
+          { name: "Validate", sub: "eCTD validation & QC" },
+          { name: "Ingest", sub: "DMS loading & indexing" }
+        ],
+        modules: [
+          { icon: "🤖", color: "#EFF6FF", name: "Document Classification AI", desc: "NLP and computer vision models classify thousands of unstructured documents (study reports, correspondence, labeling drafts, CMC data) into correct eCTD module and section assignments — achieving 94%+ classification accuracy.", tags: ["tg-blue", "tg-blue"], tagNames: ["NLP", "Computer Vision"] },
+          { icon: "🏷️", color: "#ECFDF5", name: "Metadata Extraction & Enrichment", desc: "Automatically extracts submission metadata (product name, indication, regulatory authority, submission date, document type, sequence number) from document content, filenames, and folder structures, and enriches with controlled vocabulary.", tags: ["tg-teal", "tg-gray"], tagNames: ["Metadata", "Controlled Vocabulary"] },
+          { icon: "📂", color: "#FFFBEB", name: "eCTD Module Mapping", desc: "Reconstructs the complete eCTD hierarchy (Modules 1–5) from classified documents, builds the XML backbone, assigns lifecycle operations, and resolves cross-references — creating a navigable, submission-ready dossier structure.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["ICH M4", "eCTD v4.0", "XML backbone"] },
+          { icon: "🏦", color: "#F5F3FF", name: "DMS Ingestion (Veeva, OpenText)", desc: "Validated data load into Veeva Vault RIM, OpenText Documentum, or SharePoint-based DMS — including metadata mapping, document relationships, and audit trail generation for the ingestion process itself.", tags: ["tg-purple", "tg-purple"], tagNames: ["Veeva Vault", "OpenText"] },
+          { icon: "📜", color: "#FFF1F0", name: "Submission History Reconstruction", desc: "For post-M&A or in-licensing scenarios: reconstructs the complete regulatory submission history from fragmented archives, building a coherent lifecycle view of all submissions, amendments, and agency correspondence.", tags: ["tg-coral", "tg-gray"], tagNames: ["M&A Integration", "Lifecycle"] }
+        ],
+        standards: ["ICH M4 (eCTD)", "eCTD v3.2.2 & v4.0", "21 CFR Part 11", "EU Annex 11", "FDA eCTD Guidance", "EMA eCTD Policy", "ISO 27001", "ISA-95"],
+        delivery: [
+          { icon: "📁", title: "Full Archive Migration", desc: "We handle everything from physical document scanning through DMS ingestion — zero internal resource required." },
+          { icon: "🔗", title: "DMS Integration Service", desc: "Your team digitizes documents; we build the eCTD structure, metadata, and validated DMS loading pipeline." },
+          { icon: "✅", title: "Validated Migration Package", desc: "Migration executed to full 21 CFR Part 11 / Annex 11 validation standards, with complete IQ/OQ documentation." }
+        ],
+        clients: [
+          "Pharma companies moving to Veeva Vault RIM from legacy document management systems",
+          "Companies with paper-based or CD-ROM submission archives requiring digitization",
+          "Post-M&A pharma integrations where inherited submission archives need consolidation",
+          "Generics companies building digital dossiers from historical regulatory correspondence"
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat2",
+    name: "AI-Powered Drug Discovery & Development",
+    icon: "🧬",
+    iconClass: "ci-2",
+    services: [
+      {
+        id: "s6",
+        name: "Molecule Screening & Generation",
+        desc: "Generative AI platform that designs and screens novel drug candidates with optimized physicochemical properties, target binding affinity, and synthesis feasibility — compressing years of early-stage discovery into weeks.",
+        tags: ["Generative AI", "Virtual Screening", "Multi-target", "Hit-to-Lead"],
+        metrics: [
+          { val: "10M+", lbl: "Compounds screened per day" },
+          { val: "40%", lbl: "Improvement in hit rate" },
+          { val: "18 mo.", lbl: "Timeline reduction (avg)" },
+          { val: "Multi", lbl: "Target optimization supported" }
+        ],
+        workflow: [
+          { name: "Target ID", sub: "Protein structure & binding site" },
+          { name: "Library Design", sub: "Chemical space definition" },
+          { name: "Generate", sub: "Generative model screen" },
+          { name: "ADMET Filter", sub: "Early property profiling" },
+          { name: "Prioritize", sub: "Rank & select top hits" },
+          { name: "Wet Lab", sub: "Synthesis & experimental validation" }
+        ],
+        modules: [
+          { icon: "⚗️", color: "#EFF6FF", name: "Generative Molecular Design", desc: "Variational autoencoders, diffusion models, and graph neural networks generate structurally diverse novel molecules optimized for target binding affinity, synthetic accessibility, and drug-likeness — going far beyond enumeration of known chemical space.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["VAE", "Diffusion Models", "GNN"] },
+          { icon: "🔭", color: "#F5F3FF", name: "Virtual Screening Engine", desc: "Structure-based and ligand-based virtual screening across ultra-large compound libraries (Enamine REAL, Mcule, Chemspace) using ML scoring functions that surpass classical docking in speed and accuracy.", tags: ["tg-purple", "tg-purple"], tagNames: ["Structure-based", "SBDD"] },
+          { icon: "🎯", color: "#ECFDF5", name: "Multi-parameter Optimization", desc: "Bayesian optimization framework that simultaneously optimizes multiple drug design objectives: potency, selectivity, solubility, metabolic stability, and synthetic accessibility — balancing tradeoffs in real time.", tags: ["tg-teal", "tg-gray"], tagNames: ["Bayesian Opt.", "MPO"] },
+          { icon: "📈", color: "#FFFBEB", name: "Hit-to-Lead Progression", desc: "Automated scaffold analysis, SAR exploration, and analog generation to progress confirmed hits through lead optimization — with AI-prioritized synthesis queues for medicinal chemists.", tags: ["tg-amber", "tg-amber"], tagNames: ["SAR", "Lead Opt."] },
+          { icon: "🏭", color: "#FFF1F0", name: "Synthesis Feasibility Scoring", desc: "Computer-aided synthesis planning (CASP) models assess synthetic accessibility of generated molecules, suggest retrosynthetic routes, and flag chemistries beyond standard lab capability — ensuring designed molecules can actually be made.", tags: ["tg-coral", "tg-gray"], tagNames: ["CASP", "Retrosynthesis"] }
+        ],
+        standards: ["FAIR Data Principles", "OECD QSAR Guidelines", "ICH S7A/S7B (Safety Pharm.)", "PubChem/ChEMBL Integration", "Lipinski Ro5", "SMILES/InChI Standards"],
+        delivery: [
+          { icon: "🖥️", title: "Research Platform License", desc: "Cloud-hosted platform with generative design, screening, and SAR tools licensed to your computational chemistry team." },
+          { icon: "🚀", title: "Discovery Sprint (Project)", desc: "3–6 month focused engagement: we run the generative discovery campaign and deliver ranked, validated hit list with full data package." },
+          { icon: "🤝", title: "Embedded R&D AI Team", desc: "Computational chemistry AI specialists embedded within your drug discovery team on a long-term FTE or retainer model." }
+        ],
+        clients: [
+          "Biotech companies building early-stage discovery pipelines without large computational chemistry teams",
+          "Big pharma hit generation and lead optimization groups looking to accelerate timelines",
+          "Drug repurposing programs needing novel scaffold generation around validated targets",
+          "Academic-industry partnerships translating biology targets into drug candidates"
+        ]
+      },
+      {
+        id: "s7",
+        name: "Drug Repurposing Engine",
+        desc: "ML platform that systematically mines multi-omics data, clinical evidence, and biomedical knowledge graphs to identify new therapeutic indications for approved drugs — dramatically reducing development cost and risk.",
+        tags: ["Knowledge Graph", "Multi-omics", "Indication Discovery", "FDA IND-ready"],
+        metrics: [
+          { val: "3,000+", lbl: "Approved drugs in scope" },
+          { val: "60%", lbl: "Cost reduction vs de novo" },
+          { val: "50M+", lbl: "Knowledge graph relationships" },
+          { val: "IND-ready", lbl: "Hypothesis evidence package" }
+        ],
+        workflow: [
+          { name: "Target-Disease", sub: "Mechanistic mapping" },
+          { name: "Multi-omics", sub: "Data integration & analysis" },
+          { name: "KG Build", sub: "Knowledge graph construction" },
+          { name: "ML Scoring", sub: "Indication prioritization" },
+          { name: "Evidence Mine", sub: "Literature & trial mining" },
+          { name: "Reg. Feasibility", sub: "Pathway & label assessment" }
+        ],
+        modules: [
+          { icon: "🕸️", color: "#EFF6FF", name: "Disease-Gene-Drug Knowledge Graph", desc: "Proprietary biomedical knowledge graph integrating 50M+ relationships across diseases, genes, proteins, pathways, drugs, clinical trials, and adverse events — enabling multi-hop reasoning to surface non-obvious drug-indication connections.", tags: ["tg-blue", "tg-blue"], tagNames: ["Knowledge Graph", "Multi-hop reasoning"] },
+          { icon: "🧫", color: "#ECFDF5", name: "Multi-omics Data Integration", desc: "Integrates transcriptomics (GEO, GTEx), proteomics, metabolomics, and GWAS data to identify mechanistic overlaps between known drug mechanisms and disease molecular signatures — grounding predictions in biological evidence.", tags: ["tg-teal", "tg-teal", "tg-teal"], tagNames: ["Transcriptomics", "GWAS", "Proteomics"] },
+          { icon: "🏆", color: "#FFFBEB", name: "ML Indication Scoring", desc: "Ensemble ML models (graph neural networks, tensor factorization, NLP) score all drug-indication pairs across the knowledge graph, weighting by mechanistic evidence strength, clinical signal, and competitive landscape.", tags: ["tg-amber", "tg-gray"], tagNames: ["GNN", "Tensor Factorization"] },
+          { icon: "📚", color: "#F5F3FF", name: "Literature Evidence Mining", desc: "Automated mining of PubMed, ClinicalTrials.gov, FDA label adverse events, and preprint servers to extract mechanistic hypotheses, clinical anecdotes, and failed trial signals supporting or challenging each repurposing hypothesis.", tags: ["tg-purple", "tg-purple"], tagNames: ["NLP", "PubMed Mining"] },
+          { icon: "⚖️", color: "#FFF1F0", name: "Regulatory Feasibility Analysis", desc: "Assessment of the regulatory pathway for each repurposing hypothesis: 505(b)(2) vs NDA/BLA, label extension feasibility, existing exclusivity barriers, required clinical evidence gaps, and estimated development timeline.", tags: ["tg-coral", "tg-coral"], tagNames: ["505(b)(2)", "Pathway Analysis"] }
+        ],
+        standards: ["OMIM", "UniProt", "DrugBank", "ClinicalTrials.gov API", "NCBI GEO", "TCGA", "Open Targets", "ChEMBL", "FDA Orange Book"],
+        delivery: [
+          { icon: "📊", title: "Indication Discovery Report", desc: "Ranked, evidence-graded repurposing hypotheses with regulatory pathway analysis — delivered as a comprehensive discovery report." },
+          { icon: "🖥️", title: "Platform License", desc: "Access to our live knowledge graph and ML scoring platform for continuous exploration by your business development or R&D teams." },
+          { icon: "🤝", title: "Partnership Model (Co-IP)", desc: "Collaborative discovery with shared IP rights on identified opportunities — for programs with high strategic potential." }
+        ],
+        clients: [
+          "Rare disease programs seeking faster paths to approved therapies using known compounds",
+          "Pharma companies with shelved or off-patent compounds seeking new value",
+          "Academic medical centers with disease biology expertise seeking industry partners",
+          "Business development teams evaluating in-licensing opportunities"
+        ]
+      },
+      {
+        id: "s8",
+        name: "ADMET Prediction",
+        desc: "Multi-model AI platform predicting absorption, distribution, metabolism, excretion, and toxicity profiles for drug candidates — enabling early-stage decision-making and reducing costly late-stage attrition.",
+        tags: ["ADMET", "hERG", "CYP", "Toxicity AI"],
+        metrics: [
+          { val: "85%+", lbl: "Average prediction accuracy" },
+          { val: "200+", lbl: "ADMET endpoints predicted" },
+          { val: "10×", lbl: "Faster than in vitro assays" },
+          { val: "Early", lbl: "Toxicity flags at design stage" }
+        ],
+        workflow: [
+          { name: "Structure Input", sub: "SMILES / SDF / InChI" },
+          { name: "Descriptors", sub: "Molecular feature generation" },
+          { name: "Ensemble Model", sub: "Multi-model ADMET prediction" },
+          { name: "Profile", sub: "Full ADMET property report" },
+          { name: "Optimize", sub: "Structure modification guidance" },
+          { name: "Flag", sub: "Risk signals & reg. concerns" }
+        ],
+        modules: [
+          { icon: "💊", color: "#EFF6FF", name: "Absorption & Bioavailability", desc: "Predicts oral bioavailability, Caco-2 permeability, P-glycoprotein substrate/inhibitor status, solubility, and first-pass effect — flagging compounds unlikely to achieve therapeutic exposure.", tags: ["tg-blue", "tg-blue"], tagNames: ["Caco-2", "P-gp"] },
+          { icon: "🧠", color: "#F5F3FF", name: "Distribution & BBB Penetration", desc: "Models plasma protein binding, volume of distribution, blood-brain barrier permeability, and CNS exposure potential — critical for CNS drug programs and compounds where CNS penetration is undesirable.", tags: ["tg-purple", "tg-gray"], tagNames: ["BBB Model", "Vd prediction"] },
+          { icon: "🔥", color: "#FFFBEB", name: "Metabolic Stability & CYP Profiling", desc: "Predicts metabolic half-life in human liver microsomes, major metabolic soft spots, and CYP450 inhibition/induction potential (CYP1A2, 2C9, 2C19, 2D6, 3A4) — enabling early flagging of DDI risks.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["CYP3A4", "HLM", "DDI"] },
+          { icon: "🚿", color: "#ECFDF5", name: "Excretion & Renal Clearance", desc: "Models renal clearance, biliary excretion pathways, transporter-mediated elimination (OAT, OCT, OATP), and the impact of renal impairment on PK — supporting dose adjustment guidance for special populations.", tags: ["tg-teal", "tg-gray"], tagNames: ["Renal Clearance", "Transporters"] },
+          { icon: "⚠️", color: "#FFF1F0", name: "Toxicity & hERG Screening", desc: "Comprehensive toxicity panel including hERG cardiac liability, AMES mutagenicity, DILI risk, rodent carcinogenicity prediction, and reactive metabolite flags — all mapped to ICH S2/S7 and M7 guidance categories.", tags: ["tg-coral", "tg-coral", "tg-coral"], tagNames: ["hERG", "ICH M7", "DILI"] }
+        ],
+        standards: ["ICH S2(R1)", "ICH S7A/S7B", "ICH M7", "OECD Test Guidelines", "FDA Guidance on Genotoxicity", "EMA CHMP DDI Guidelines", "ICH E14 (QTc)"],
+        delivery: [
+          { icon: "🔌", title: "API Integration", desc: "REST API integration into your existing drug design pipeline, KNIME workflows, or Schrödinger/MOE platforms." },
+          { icon: "🧪", title: "Standalone Screening Service", desc: "Submit compound lists and receive full ADMET profiles with regulatory-grade risk reports within 24 hours." },
+          { icon: "📋", title: "Regulatory Report Generation", desc: "Automated ADMET summary documents formatted for IND/NDA pre-clinical overview sections." }
+        ],
+        clients: [
+          "Medicinal chemistry teams integrating in silico DMPK into design-make-test cycles",
+          "Computational chemistry groups building predictive ADMET infrastructure",
+          "CROs offering AI-augmented DMPK services to drug discovery clients",
+          "Early-stage biotechs without dedicated DMPK labs requiring rapid profiling"
+        ]
+      },
+      {
+        id: "s9",
+        name: "Biomarker Discovery",
+        desc: "AI-driven multi-omics analysis platform for discovering, validating, and qualifying novel biomarkers for patient stratification, companion diagnostics, disease monitoring, and regulatory submissions.",
+        tags: ["Multi-omics", "FDA BQP", "Companion Dx", "Genomics"],
+        metrics: [
+          { val: "Weeks", lbl: "Genome-to-biomarker turnaround" },
+          { val: "Multi-omics", lbl: "Integrated data modalities" },
+          { val: "70%", lbl: "Patient stratification improvement" },
+          { val: "FDA BQP", lbl: "Qualification dossier supported" }
+        ],
+        workflow: [
+          { name: "Hypothesis", sub: "Target biology & literature" },
+          { name: "Data Prep", sub: "Multi-omics QC & normalization" },
+          { name: "Statistics", sub: "Differential expression & enrichment" },
+          { name: "ML Models", sub: "Feature selection & signature" },
+          { name: "Validation", sub: "Independent cohort testing" },
+          { name: "Qualification", sub: "FDA/EMA dossier preparation" }
+        ],
+        modules: [
+          { icon: "🧬", color: "#EFF6FF", name: "Multi-omics Integration Platform", desc: "Harmonizes genomics (WGS, WES, SNP arrays), transcriptomics (RNA-seq, microarray), proteomics (mass spec, SOMAscan), metabolomics, and epigenomics data — handling QC, batch correction, and cross-platform normalization.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["RNA-seq", "Proteomics", "WGS"] },
+          { icon: "📐", color: "#ECFDF5", name: "Differential Expression & Pathway Analysis", desc: "Statistical frameworks (DESeq2, limma, WGCNA) identify differentially expressed genes/proteins, enriched pathways, and disease-associated molecular signatures — forming the evidence base for biomarker candidacy.", tags: ["tg-teal", "tg-teal"], tagNames: ["DESeq2", "GSEA"] },
+          { icon: "🤖", color: "#FFFBEB", name: "ML Biomarker Signature Model", desc: "Penalized regression (LASSO/ElasticNet), random forests, and neural networks select optimal biomarker panels from high-dimensional omics data — optimizing for sensitivity, specificity, and clinical actionability.", tags: ["tg-amber", "tg-gray"], tagNames: ["LASSO", "Random Forest"] },
+          { icon: "✅", color: "#F5F3FF", name: "Cross-cohort Validation", desc: "Systematic validation of candidate biomarker signatures across independent patient cohorts, public datasets (TCGA, GEO, UK Biobank), and prospective validation samples — assessing generalizability and robustness.", tags: ["tg-purple", "tg-purple"], tagNames: ["TCGA", "UK Biobank"] },
+          { icon: "📜", color: "#FFF1F0", name: "Biomarker Qualification Package", desc: "Structured evidence dossier for FDA Biomarker Qualification Program (BQP) or EMA qualification submission — including analytical validation, clinical utility evidence, proposed context of use, and regulatory strategy.", tags: ["tg-coral", "tg-coral"], tagNames: ["FDA BQP", "EMA Qualification"] }
+        ],
+        standards: ["FDA Biomarker Qualification Program (BQP)", "BEST Framework (FDA/NIH)", "ICH E16", "MIAME/MIAPE Standards", "CLIA", "ISO 15189", "STARD Guidelines"],
+        delivery: [
+          { icon: "🔬", title: "Discovery Project (FTE Model)", desc: "Our bioinformatics team works full-time on your discovery program for a defined sprint — typically 3–6 months." },
+          { icon: "🖥️", title: "Platform + Scientific Support", desc: "License our multi-omics analysis platform with dedicated scientific support for your internal bioinformatics team." },
+          { icon: "📑", title: "End-to-end Qualification Service", desc: "Full-service from biomarker discovery through FDA/EMA qualification dossier preparation — single accountable partner." }
+        ],
+        clients: [
+          "Oncology programs developing companion diagnostics aligned to targeted therapies",
+          "Clinical development teams designing enrichment strategies for Phase II/III trials",
+          "Diagnostics companies commercializing novel biomarker-based tests",
+          "Academic medical centers translating research biomarkers into clinical use"
+        ]
+      },
+      {
+        id: "s10",
+        name: "Formulation Optimization",
+        desc: "AI-driven drug formulation development platform that accelerates the identification of optimal formulations through predictive modeling, automated design of experiments, and stability prediction — compressing years of empirical work.",
+        tags: ["QbD", "DoE Automation", "ICH Q8", "CMC AI"],
+        metrics: [
+          { val: "50%", lbl: "Reduction in formulation cycles" },
+          { val: "24 months", lbl: "Stability predicted in silico" },
+          { val: "Multi-route", lbl: "Oral, IV, topical, inhaled" },
+          { val: "Auto", lbl: "DoE design & analysis" }
+        ],
+        workflow: [
+          { name: "API Characterize", sub: "BCS class, polymorphism, hygroscopicity" },
+          { name: "Excipient Screen", sub: "Compatibility prediction" },
+          { name: "DoE Design", sub: "AI-optimized experimental design" },
+          { name: "ML Predict", sub: "Property & stability modeling" },
+          { name: "Stability Sim", sub: "Accelerated + real-time prediction" },
+          { name: "Scale-up", sub: "CMC guidance & documentation" }
+        ],
+        modules: [
+          { icon: "🧪", color: "#EFF6FF", name: "Excipient Compatibility Predictor", desc: "ML models trained on thousands of historical formulation datasets predict physicochemical compatibility between drug substances and excipients — flagging degradation pathways, incompatibilities, and optimal excipient combinations before any experiments run.", tags: ["tg-blue", "tg-gray"], tagNames: ["In silico", "Historical Data"] },
+          { icon: "📊", color: "#ECFDF5", name: "DoE Automation & Response Surface", desc: "AI-driven Design of Experiments that intelligently selects experimental conditions to maximize information gain with minimal runs — combined with response surface modeling that predicts optimal formulation parameters across the design space.", tags: ["tg-teal", "tg-teal"], tagNames: ["D-optimal", "Response Surface"] },
+          { icon: "⏳", color: "#FFFBEB", name: "Stability Prediction Model", desc: "Predicts long-term stability (physical, chemical, microbial) from short-term accelerated study data using kinetic modeling and ML — reducing 24-month real-time stability commitments to early decision-making insights.", tags: ["tg-amber", "tg-amber"], tagNames: ["ICH Q1", "Arrhenius Model"] },
+          { icon: "⚙️", color: "#F5F3FF", name: "Manufacturability Scoring", desc: "Scores formulations against process capabilities: flowability, compressibility, hygroscopicity, and equipment-specific constraints — identifying scale-up risks before moving from bench to pilot plant.", tags: ["tg-purple", "tg-gray"], tagNames: ["Scale-up", "Process Design"] },
+          { icon: "📝", color: "#FFF1F0", name: "CMC Documentation Auto-generation", desc: "Automatically generates ICH-aligned CMC documentation sections: drug product description, formulation development rationale, control of excipients, and design space definition — accelerating IND and NDA Module 3 preparation.", tags: ["tg-coral", "tg-coral"], tagNames: ["Module 3", "ICH Q8"] }
+        ],
+        standards: ["ICH Q8(R2)", "ICH Q9", "ICH Q10", "ICH Q11", "USP/EP Monographs", "FDA Process Validation Guidance", "QbD Framework", "ICH Q1A/Q1B (Stability)"],
+        delivery: [
+          { icon: "🖥️", title: "Formulation AI Platform", desc: "Cloud-based platform for formulation scientists to run predictions, DoE automation, and stability modeling independently." },
+          { icon: "🤝", title: "Project-based Engagement", desc: "Our formulation AI scientists work on a specific drug product development challenge — typically 2–4 months." },
+          { icon: "📋", title: "CMC AI Consulting", desc: "Strategic consulting leveraging AI tools to accelerate your CMC program and strengthen IND/NDA regulatory package." }
+        ],
+        clients: [
+          "Drug product development teams accelerating lead candidate formulation",
+          "CDMOs optimizing client formulations with limited experimental resources",
+          "Generic and specialty pharma companies developing novel drug delivery forms",
+          "Biotech companies with API supply constraints needing to minimize wet-lab experiments"
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat3",
+    name: "Regulatory, Compliance & Quality AI",
+    icon: "🛡️",
+    iconClass: "ci-3",
+    services: [
+      {
+        id: "s11",
+        name: "Regulatory Submission AI",
+        desc: "End-to-end AI platform that automates regulatory dossier compilation, gap analysis, document drafting, and eCTD packaging — cutting submission timelines by 60% while improving quality and agency alignment.",
+        tags: ["NDA/BLA", "eCTD", "FDA/EMA", "GenAI Drafting"],
+        metrics: [
+          { val: "60%", lbl: "Reduction in assembly time" },
+          { val: "3×", lbl: "Faster gap analysis" },
+          { val: "FDA, EMA, PMDA", lbl: "Multi-agency support" },
+          { val: "NDA, BLA, 510(k), CE, MAA", lbl: "Submission types covered" }
+        ],
+        workflow: [
+          { name: "Ingest", sub: "Docs, clinical data, dossiers" },
+          { name: "Gap Analysis", sub: "NLP vs agency templates" },
+          { name: "Auto-draft", sub: "GenAI sections & summaries" },
+          { name: "SME Review", sub: "Human-in-loop validation" },
+          { name: "eCTD Compile", sub: "Auto-build + audit trail" },
+          { name: "Submit", sub: "Gateway-ready package" }
+        ],
+        modules: [
+          { icon: "🔍", color: "#EFF6FF", name: "Intelligent Gap Analysis", desc: "NLP engine reads your draft dossier against the latest FDA/EMA/ICH guidance and flags missing sections, weak evidence, inconsistent data, or format violations — with precise citations to the relevant guidance clause.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["NLP", "ICH M4", "eCTD"] },
+          { icon: "✍️", color: "#ECFDF5", name: "GenAI Section Drafting", desc: "Automatically generate Module 2 summaries, clinical overviews, non-clinical summaries, risk management plans, and labeling text — grounded in your source data and validated study reports with full traceability.", tags: ["tg-teal", "tg-teal", "tg-amber"], tagNames: ["Module 2", "PSUR", "GenAI"] },
+          { icon: "📡", color: "#FFFBEB", name: "Regulatory Intelligence Feed", desc: "Monitors FDA Federal Register, EMA updates, ICH guidelines, PMDA notices, and WHO advisories in real time. Delivers summarized alerts filtered to your product categories and submission pipeline.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["FDA", "EMA", "PMDA"] },
+          { icon: "📂", color: "#F5F3FF", name: "eCTD Auto-compilation", desc: "Assembles and validates the full eCTD package — correct module structure, metadata, hyperlinks, STF validation — ready for gateway submission. Includes automated audit trail generation for 21 CFR Part 11 compliance.", tags: ["tg-purple", "tg-coral"], tagNames: ["eCTD v4.0", "21 CFR 11"] },
+          { icon: "🏷️", color: "#EFF6FF", name: "Labeling & PI Generation", desc: "AI-drafts Prescribing Information, Patient Information Leaflets, and SmPCs — aligned to the approved indication, safety data, and applicable regional labeling guidance (PLR, QRD template).", tags: ["tg-blue", "tg-purple", "tg-amber"], tagNames: ["PLR", "QRD", "SmPC"] },
+          { icon: "💬", color: "#FFF1F0", name: "Query Response Management", desc: "When agencies issue questions (Day 120 LoQ, Complete Response Letters, RFIs), AI retrieves source evidence, drafts response sections, and tracks all open queries with SLA status.", tags: ["tg-coral", "tg-teal", "tg-blue"], tagNames: ["CRL", "LoQ", "RFI"] }
+        ],
+        standards: ["ICH M4 (eCTD)", "ICH E6(R2)", "ICH Q8/Q9/Q10", "21 CFR Part 11", "21 CFR Part 314", "21 CFR Part 807", "EU MDR 2017/745", "Annex 11", "ISO 14971", "GAMP 5", "EMA SmPC Guidance", "PMDA eCTD"],
+        delivery: [
+          { icon: "🏢", title: "Managed Service", desc: "RA-trained AI + expert team handles gap analysis, drafting, and compilation end-to-end based on your source documents." },
+          { icon: "🔌", title: "Platform Integration", desc: "AI modules embedded into your existing DMS (Veeva Vault, SharePoint, OpenText) via API — no system change required." },
+          { icon: "🎓", title: "Train & Enable", desc: "Deploy models on your private cloud; we train your RA team to run and iterate — complete IP and capability transfer." }
+        ],
+        clients: [
+          "Mid-size pharma companies preparing first NDA/BLA or managing multi-market submissions",
+          "Medtech companies navigating EU MDR transition or 510(k)/De Novo pathways",
+          "CROs and regulatory consulting firms looking to productize their service delivery",
+          "Generic/biosimilar manufacturers filing ANDA/BPCIA with large document volumes"
+        ]
+      },
+      {
+        id: "s12",
+        name: "AI-Powered QMS",
+        desc: "Intelligent quality management system that automates deviation classification, CAPA planning, change control review, and quality trending — reducing manual QA effort by 80% while maintaining full regulatory compliance.",
+        tags: ["CAPA", "21 CFR 820", "ISO 13485", "ICH Q10"],
+        metrics: [
+          { val: "80%", lbl: "Reduction in manual QA effort" },
+          { val: "Real-time", lbl: "Risk scoring on all events" },
+          { val: "100%", lbl: "CAPA traceability maintained" },
+          { val: "<24hr", lbl: "Deviation classification turnaround" }
+        ],
+        workflow: [
+          { name: "Detect", sub: "Event receipt & NLP ingestion" },
+          { name: "Classify", sub: "Risk scoring & categorization" },
+          { name: "Investigate", sub: "Root cause AI assistance" },
+          { name: "CAPA Plan", sub: "Action recommendation & assignment" },
+          { name: "Effectiveness", sub: "Verification check monitoring" },
+          { name: "Closure", sub: "Trending & management review" }
+        ],
+        modules: [
+          { icon: "🔖", color: "#EFF6FF", name: "Deviation & NC Auto-classification", desc: "NLP models classify incoming deviations and nonconformances by type, severity, and root cause category — automatically routing to the correct investigation workflow and assigning preliminary risk scores per ICH Q9.", tags: ["tg-blue", "tg-blue"], tagNames: ["NLP", "ICH Q9"] },
+          { icon: "🔧", color: "#ECFDF5", name: "CAPA Intelligence Engine", desc: "AI analyzes investigation findings and recommends corrective and preventive actions based on patterns from your historical quality data, industry benchmarks, and regulatory inspection trends — with draft CAPA plans ready for RA/QA review.", tags: ["tg-teal", "tg-gray"], tagNames: ["CAPA Recommendation", "Trend Analysis"] },
+          { icon: "🔄", color: "#FFFBEB", name: "Change Control AI", desc: "Automated risk assessment for proposed changes — evaluating impact on product quality, validated state, regulatory filings, and supplier qualifications. Generates the change risk assessment document and routes approvals.", tags: ["tg-amber", "tg-amber"], tagNames: ["Change Risk", "Regulatory Impact"] },
+          { icon: "📄", color: "#F5F3FF", name: "Document Control Automation", desc: "AI-managed document lifecycle: SOP review scheduling, periodic review reminders, version comparison (redlining), training assignment automation, and controlled distribution tracking — eliminating manual document management overhead.", tags: ["tg-purple", "tg-gray"], tagNames: ["SOP Management", "Training Track"] },
+          { icon: "📈", color: "#FFF1F0", name: "Quality Trending & Risk Dashboard", desc: "Real-time quality KPI dashboard aggregating deviation rates, CAPA aging, batch release trends, supplier quality metrics, and audit findings — with predictive alerts for emerging quality risks before they escalate.", tags: ["tg-coral", "tg-gray"], tagNames: ["QKPIs", "Predictive Alert"] }
+        ],
+        standards: ["21 CFR Part 820", "21 CFR Part 211", "ISO 13485", "ICH Q10", "EU GMP Annex 15", "ISO 9001:2015", "EudraLex Vol. 4", "PIC/S GMP"],
+        delivery: [
+          { icon: "🔌", title: "QMS Platform Integration", desc: "AI overlay integrated into Veeva Vault QMS, MasterControl, ETQ, or TrackWise — adding intelligence to your existing system." },
+          { icon: "📦", title: "Standalone AI QMS", desc: "Full replacement or parallel AI-native QMS platform with complete deviation, CAPA, change control, and document management." },
+          { icon: "🏢", title: "Fully Managed QMS", desc: "We operate your quality management function using AI tooling with dedicated QA professionals — suitable for lean or startup teams." }
+        ],
+        clients: [
+          "Pharma manufacturers managing high volumes of deviations, OOSs, and OOTs",
+          "Medtech companies under FDA warning letters requiring rapid quality system improvement",
+          "CMOs and CDMOs building scalable quality infrastructure for multiple clients",
+          "Companies building quality systems for new manufacturing facilities or new modalities"
+        ]
+      },
+      {
+        id: "s13",
+        name: "Computer System Validation (CSV) AI",
+        desc: "AI-powered validation acceleration platform that generates IQ/OQ/PQ protocols, traceability matrices, and validation summary reports for GxP software systems — reducing validation effort by up to 70%.",
+        tags: ["GAMP 5", "IQ/OQ/PQ", "21 CFR Part 11", "Annex 11"],
+        metrics: [
+          { val: "70%", lbl: "Reduction in validation effort" },
+          { val: "Auto", lbl: "IQ/OQ/PQ script generation" },
+          { val: "Cat 4/5", lbl: "GAMP 5 coverage" },
+          { val: "Risk-based", lbl: "Validation approach" }
+        ],
+        workflow: [
+          { name: "Inventory", sub: "System portfolio assessment" },
+          { name: "Risk Classify", sub: "GAMP 5 category assignment" },
+          { name: "Strategy", sub: "Validation plan generation" },
+          { name: "Script Gen.", sub: "IQ/OQ/PQ protocol creation" },
+          { name: "Execution", sub: "Guided test execution support" },
+          { name: "VSR", sub: "Validation summary report" }
+        ],
+        modules: [
+          { icon: "🗂️", color: "#EFF6FF", name: "System Risk Classifier (GAMP 5)", desc: "AI classifies computerized systems into GAMP 5 categories (1–5) based on their GxP impact, complexity, and configurability — generating risk assessment documentation aligned to ISPE GAMP 5 Second Edition.", tags: ["tg-blue", "tg-blue"], tagNames: ["GAMP 5 Cat 1-5", "Risk Assessment"] },
+          { icon: "📋", color: "#ECFDF5", name: "IQ/OQ/PQ Protocol Generator", desc: "AI generates complete Installation Qualification, Operational Qualification, and Performance Qualification test scripts based on system requirements, vendor documentation, and intended use — including test cases, acceptance criteria, and execution guidance.", tags: ["tg-teal", "tg-teal", "tg-teal"], tagNames: ["IQ", "OQ", "PQ"] },
+          { icon: "🔗", color: "#FFFBEB", name: "Traceability Matrix Automation", desc: "Automatically builds and maintains bidirectional Requirements Traceability Matrices linking user requirements → functional specifications → design specifications → test cases — ensuring complete test coverage.", tags: ["tg-amber", "tg-gray"], tagNames: ["RTM", "Requirements"] },
+          { icon: "🐛", color: "#F5F3FF", name: "Defect & Deviation Management", desc: "Tracks test execution defects, documents deviation dispositions, generates impact assessments for failed test cases, and manages the validation change control process — integrated with your QMS.", tags: ["tg-purple", "tg-purple"], tagNames: ["Defect Tracking", "QMS Integration"] },
+          { icon: "📊", color: "#FFF1F0", name: "Validation Summary Report AI", desc: "Auto-generates the Validation Summary Report (VSR) from executed protocol data, summarizing validation scope, approach, test results, deviations, and conclusions — formatted for regulatory review and system release.", tags: ["tg-coral", "tg-gray"], tagNames: ["VSR", "Regulatory Release"] }
+        ],
+        standards: ["GAMP 5 (2nd Edition)", "21 CFR Part 11", "EU Annex 11", "ISPE GAMP COP", "ICH Q9", "FDA Process Validation Guidance", "ISO 9001", "PIC/S Annex 11"],
+        delivery: [
+          { icon: "⚡", title: "Validation Acceleration Service", desc: "Our validation engineers use AI tooling to deliver your complete validation package 70% faster than traditional methods." },
+          { icon: "📄", title: "AI-generated Validation Package", desc: "We generate all validation documents (VMP, VP, protocols, RTM, VSR) — your team executes and signs off." },
+          { icon: "🔄", title: "Ongoing Periodic Review", desc: "Automated periodic review scheduling, change impact assessment, and revalidation scope determination for your validated system portfolio." }
+        ],
+        clients: [
+          "Companies deploying new ERP, LIMS, MES, or QMS platforms in GxP environments",
+          "QA and IT validation teams managing large portfolios of validated systems",
+          "Teams facing inspection pressure or warning letter remediation on data integrity",
+          "Start-ups and scale-ups building GxP-compliant digital infrastructure for the first time"
+        ]
+      },
+      {
+        id: "s14",
+        name: "Audit Readiness Agent",
+        desc: "Continuous AI monitoring agent that tracks compliance status across your quality systems 24/7, simulates FDA/EMA inspection scenarios, and delivers pre-audit gap reports — so you're always inspection-ready.",
+        tags: ["FDA Inspection", "Mock Audit", "GMP", "Continuous Monitoring"],
+        metrics: [
+          { val: "24/7", lbl: "Continuous compliance monitoring" },
+          { val: "<2hr", lbl: "Pre-audit gap report delivery" },
+          { val: "Simulated", lbl: "FDA/EMA mock audit capability" },
+          { val: "Zero", lbl: "Surprise findings on record" }
+        ],
+        workflow: [
+          { name: "Ingest", sub: "Connect QMS, LMS, batch records" },
+          { name: "Monitor", sub: "SOP compliance & KPI tracking" },
+          { name: "Risk Flag", sub: "Anomaly & compliance gap detection" },
+          { name: "Remediate", sub: "Priority-ranked action guidance" },
+          { name: "Mock Audit", sub: "Simulated inspection walkthrough" },
+          { name: "Report", sub: "Executive readiness dashboard" }
+        ],
+        modules: [
+          { icon: "📋", color: "#EFF6FF", name: "SOP Compliance Monitor", desc: "Continuously checks that all processes are being performed against current approved SOPs — detecting when procedure versions are out of sync, when steps are being skipped in batch records, or when non-approved methods are referenced.", tags: ["tg-blue", "tg-gray"], tagNames: ["SOP Version Control", "Process Monitor"] },
+          { icon: "📦", color: "#ECFDF5", name: "Batch Record Reviewer", desc: "AI reviews electronic and scanned paper batch records for completeness, calculation accuracy, reviewer signatures, exception handling, and data integrity indicators — flagging anomalies that would draw inspector scrutiny.", tags: ["tg-teal", "tg-teal"], tagNames: ["eBMR", "Data Integrity"] },
+          { icon: "🎓", color: "#FFFBEB", name: "Training Compliance Tracker", desc: "Real-time monitoring of training completion rates by role, procedure, and department — alerting when staff are performing GxP tasks without current training records, a top FDA inspection finding.", tags: ["tg-amber", "tg-gray"], tagNames: ["GxP Training", "LMS Integration"] },
+          { icon: "🔧", color: "#F5F3FF", name: "CAPA Status Monitor", desc: "Tracks all open CAPAs, deviations, and change controls for aging, overdue closures, and effectiveness check completion — with escalation alerts for items that would be flagged as systemic quality system failures.", tags: ["tg-purple", "tg-coral"], tagNames: ["CAPA Aging", "Effectiveness"] },
+          { icon: "🎭", color: "#FFF1F0", name: "Mock Audit Simulator", desc: "AI conducts a structured mock audit using FDA Form 483 observation patterns, EMA inspection reports, and ISO 13485 audit checklists — generating a realistic audit report with prioritized observation remediation plan.", tags: ["tg-coral", "tg-coral", "tg-gray"], tagNames: ["Form 483", "ISO 13485", "GMP"] }
+        ],
+        standards: ["21 CFR Parts 210/211", "21 CFR Part 820", "EU GMP (EudraLex Vol. 4)", "ISO 13485:2016", "PIC/S GMP", "ICH Q7", "ICH Q10", "WHO GMP"],
+        delivery: [
+          { icon: "👁️", title: "Always-on Monitoring Agent", desc: "Continuous compliance surveillance integrated into your QMS, batch record system, and LMS — with a live readiness dashboard." },
+          { icon: "⚡", title: "Pre-inspection Sprint Service", desc: "Intensive 4–8 week engagement in advance of a known or expected inspection — gap assessment, remediation, and mock audit." },
+          { icon: "📅", title: "Annual Mock Audit Package", desc: "Structured annual mock inspection program with full report, findings register, and year-over-year trend comparison." }
+        ],
+        clients: [
+          "Manufacturing sites with upcoming FDA, EMA, or PMDA regulatory inspections",
+          "Companies in consent decree or warning letter remediation programs",
+          "Multi-site pharma or medtech organizations with complex compliance portfolios",
+          "Companies preparing for first GMP inspection at new manufacturing facilities"
+        ]
+      },
+      {
+        id: "s15",
+        name: "Regulatory Intelligence Monitoring",
+        desc: "Automated multi-agency regulatory monitoring platform that tracks guidance updates, policy changes, and inspection trends across 15+ global regulatory authorities — delivering personalized, actionable intelligence to your teams.",
+        tags: ["FDA", "EMA", "PMDA", "Global RA"],
+        metrics: [
+          { val: "50+", lbl: "Regulatory sources monitored" },
+          { val: "<4hr", lbl: "Alert delivery after publication" },
+          { val: "15+", lbl: "Global markets covered" },
+          { val: "Personalized", lbl: "Relevance scoring per product" }
+        ],
+        workflow: [
+          { name: "Monitor", sub: "Multi-agency continuous feed" },
+          { name: "Extract", sub: "Content classification & parsing" },
+          { name: "Classify", sub: "Relevance scoring per portfolio" },
+          { name: "Assess", sub: "Impact & action required" },
+          { name: "Alert", sub: "Personalized team delivery" },
+          { name: "Calendar", sub: "Reg. deadline management" }
+        ],
+        modules: [
+          { icon: "📡", color: "#EFF6FF", name: "Multi-agency Feed Aggregator", desc: "Real-time monitoring of FDA (Federal Register, guidance database, press releases), EMA (EPAR, guidelines, committee minutes), PMDA, MHRA, TGA, Health Canada, ANVISA, CDSCO, and WHO — covering all major market regulatory outputs.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["FDA", "EMA", "15+ Agencies"] },
+          { icon: "🎯", color: "#ECFDF5", name: "Impact Assessment Engine", desc: "AI evaluates each regulatory update against your product portfolio, therapeutic areas, manufacturing processes, and pending submissions — scoring relevance and generating a structured impact assessment with recommended actions.", tags: ["tg-teal", "tg-gray"], tagNames: ["Portfolio Matching", "Impact Score"] },
+          { icon: "📅", color: "#FFFBEB", name: "Regulatory Calendar Manager", desc: "Maintains a live regulatory calendar with submission deadlines, planned guidance publications, PDUFA dates, advisory committee meetings, and agency consultation windows relevant to your product pipeline.", tags: ["tg-amber", "tg-amber"], tagNames: ["PDUFA", "AdCom Dates"] },
+          { icon: "🔍", color: "#F5F3FF", name: "Guidance Gap Analyzer", desc: "When new guidance is published, AI compares it against your existing SOPs, regulatory strategies, and dossier content — identifying specific gaps that require updates and estimating the effort required for compliance.", tags: ["tg-purple", "tg-gray"], tagNames: ["Gap Analysis", "SOP Updates"] },
+          { icon: "🏆", color: "#FFF1F0", name: "Competitive Intelligence Layer", desc: "Tracks competitor product approvals, label updates, post-market commitments, and enforcement actions — providing strategic context for your regulatory and commercial teams.", tags: ["tg-coral", "tg-gray"], tagNames: ["Competitive Intel", "Label Changes"] }
+        ],
+        standards: ["Covers: FDA, EMA, PMDA, MHRA, Health Canada, TGA, ANVISA, CDSCO, SFDA, Swissmedic, NMPA, WHO, ICH, PIC/S"],
+        delivery: [
+          { icon: "☁️", title: "SaaS Subscription", desc: "Cloud-based intelligence platform with team dashboards, configurable alerts, and a searchable regulatory library." },
+          { icon: "🔌", title: "Enterprise API Feed", desc: "Structured API delivering classified regulatory updates into your existing knowledge management, DMS, or regulatory tracking systems." },
+          { icon: "🤝", title: "Consulting + Intelligence", desc: "Platform subscription combined with dedicated regulatory intelligence analysts who contextualize findings for your specific strategy." }
+        ],
+        clients: [
+          "Regulatory affairs teams managing simultaneous submissions across multiple global markets",
+          "Market access teams tracking pricing, reimbursement, and HTA guidance changes",
+          "RA and compliance VPs needing executive intelligence briefings on regulatory landscape shifts",
+          "CROs and regulatory consultancies building intelligence services into their offerings"
+        ]
+      },
+      {
+        id: "s16",
+        name: "Serialization & Track-and-Trace AI",
+        desc: "End-to-end serialization and track-and-trace platform ensuring pharmaceutical and device supply chain compliance with DSCSA, FMD, and global equivalents — with AI-powered counterfeit detection and exception management.",
+        tags: ["DSCSA", "FMD/EMVO", "EPCIS 2.0", "GS1"],
+        metrics: [
+          { val: "100%", lbl: "DSCSA/FMD compliance" },
+          { val: "Real-time", lbl: "End-to-end traceability" },
+          { val: "99.99%", lbl: "Scan success rate" },
+          { val: "AI", lbl: "Counterfeit detection layer" }
+        ],
+        workflow: [
+          { name: "Master Data", sub: "Product & partner setup" },
+          { name: "Serialize", sub: "Serial number generation & print" },
+          { name: "Aggregate", sub: "Pallet/case/item hierarchy" },
+          { name: "Verify", sub: "DSCSA/FMD verification service" },
+          { name: "Exceptions", sub: "Suspect product management" },
+          { name: "Report", sub: "Compliance reporting & recalls" }
+        ],
+        modules: [
+          { icon: "🔢", color: "#EFF6FF", name: "Serial Number Management", desc: "Centralized serial number lifecycle management from generation through decommissioning — supporting GS1 GTIN-based identifiers, country-specific formats, and vendor/partner serial range management with full history tracking.", tags: ["tg-blue", "tg-blue"], tagNames: ["GS1 GTIN", "2D Barcode"] },
+          { icon: "📦", color: "#ECFDF5", name: "EPCIS Event Processing", desc: "Real-time processing of EPCIS 2.0 events (commissioning, shipping, receiving, decommissioning) across the supply chain — maintaining a granular, queryable event history for every serialized unit.", tags: ["tg-teal", "tg-teal"], tagNames: ["EPCIS 2.0", "GS1 CBDC"] },
+          { icon: "✅", color: "#FFFBEB", name: "Verification Router (DSCSA/FMD)", desc: "Real-time verification requests routed to DSCSA's enhanced drug distribution security system (EDDS) and Europe's EMVS — enabling trading partners and dispensers to verify product legitimacy at point-of-dispense.", tags: ["tg-amber", "tg-amber"], tagNames: ["DSCSA", "EMVS"] },
+          { icon: "🚨", color: "#F5F3FF", name: "Suspect/Illegitimate Product Detection", desc: "ML models analyze serialization patterns, verification request anomalies, and supply chain event sequences to identify suspect or potentially counterfeit products — triggering the suspect product investigation workflow.", tags: ["tg-purple", "tg-coral"], tagNames: ["Counterfeit AI", "DSCSA §582"] },
+          { icon: "↩️", color: "#FFF1F0", name: "Returns & Recall Management", desc: "Automated recall scope definition using serial number traceability — identifying exactly which units are affected, where they are in the supply chain, and generating the required regulatory notifications (FDA MedWatch, RASFF).", tags: ["tg-coral", "tg-coral"], tagNames: ["Recall Scope", "MedWatch"] }
+        ],
+        standards: ["DSCSA (US Drug Supply Chain Security Act)", "EU FMD/EMVO", "China NMPA Serialization", "Brazil SNCM", "Saudi SFDA Track & Trace", "GS1 Standards", "EPCIS 2.0", "CBV 2.0"],
+        delivery: [
+          { icon: "🏭", title: "Track-and-trace Platform Implementation", desc: "Full serialization platform deployment at your manufacturing site — including hardware integration, software setup, and go-live support." },
+          { icon: "🔌", title: "Serialization Middleware", desc: "Middleware layer connecting your ERP (SAP ATTP, Oracle) and packaging line equipment to our compliance and verification services." },
+          { icon: "📋", title: "Compliance Consulting + Tooling", desc: "Regulatory strategy for serialization compliance in new markets combined with tooling to execute the implementation." }
+        ],
+        clients: [
+          "Pharma manufacturers shipping products to US, EU, and global serialization-mandated markets",
+          "Third-party logistics providers managing serialized pharmaceutical products",
+          "Wholesale distributors required to comply with DSCSA verification obligations",
+          "Pharma companies expanding into new markets with serialization requirements"
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat4",
+    name: "Intelligent Automation & Agentic Workflows",
+    icon: "🤖",
+    iconClass: "ci-4",
+    services: [
+      {
+        id: "s17",
+        name: "Medical Coding Automation",
+        desc: "AI-powered clinical coding platform that assigns ICD-10, CPT, and MedDRA codes from clinical notes, discharge summaries, and adverse event narratives — with 95%+ accuracy and seamless EHR integration.",
+        tags: ["ICD-10", "MedDRA", "CPT-4", "NLP"],
+        metrics: [
+          { val: "95%+", lbl: "Coding accuracy (validated)" },
+          { val: "80%", lbl: "Reduction in coder time" },
+          { val: "Real-time", lbl: "Coding at documentation" },
+          { val: "ICD-10, CPT, MedDRA", lbl: "Code sets supported" }
+        ],
+        workflow: [
+          { name: "Ingest", sub: "Clinical docs, discharge notes, AE narratives" },
+          { name: "NLP Extract", sub: "Entity & condition recognition" },
+          { name: "Assign Codes", sub: "Multi-code set assignment" },
+          { name: "Score", sub: "Confidence & uncertainty flags" },
+          { name: "Human QA", sub: "Coder review queue routing" },
+          { name: "Write-back", sub: "EHR / safety database update" }
+        ],
+        modules: [
+          { icon: "🧠", color: "#EFF6FF", name: "Clinical NLP Engine", desc: "Transformer-based NLP models extract diagnoses, procedures, symptoms, medications, and modifiers from clinical text — including negation detection, temporal reasoning, and contextual disambiguation across complex multi-condition narratives.", tags: ["tg-blue", "tg-blue"], tagNames: ["Transformers", "Medical NLP"] },
+          { icon: "🏷️", color: "#ECFDF5", name: "ICD-10/CPT Code Predictor", desc: "Multi-label classification models assign ICD-10-CM/PCS diagnosis and procedure codes plus CPT-4 codes — trained on millions of coded encounters and continuously refined with coder feedback to maintain accuracy above 95%.", tags: ["tg-teal", "tg-teal", "tg-gray"], tagNames: ["ICD-10-CM", "CPT-4", "PCS"] },
+          { icon: "⚠️", color: "#FFFBEB", name: "MedDRA Coding (AE/PT/SOC)", desc: "Automated MedDRA coding of adverse event narratives at Preferred Term and System Organ Class levels — designed for pharmacovigilance safety databases (Argus, ARISg, Oracle AERS) and regulatory expedited reporting workflows.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["MedDRA", "AE Coding", "Pharmacovigilance"] },
+          { icon: "🔍", color: "#F5F3FF", name: "Coding Audit & QA Layer", desc: "Automated coding audit that checks for DRG optimization, compliance with AHA Coding Clinic guidelines, CMS specificity requirements, and payer-specific coding rules — flagging potential audit risks before claim submission.", tags: ["tg-purple", "tg-gray"], tagNames: ["DRG Optimization", "Audit"] },
+          { icon: "🔗", color: "#FFF1F0", name: "Coder Workflow Integration", desc: "Seamless integration with existing coding platforms (3M 360, Nuance, Optum) and EHR systems (Epic, Cerner) — presenting AI code suggestions in the coder's native workflow rather than requiring a separate application.", tags: ["tg-coral", "tg-coral"], tagNames: ["3M 360", "Epic/Cerner"] }
+        ],
+        standards: ["ICD-10-CM/PCS (FY2025)", "CPT-4 (AMA)", "MedDRA v27", "SNOMED CT", "AHA Coding Clinic", "CMS IPPS/OPPS Guidelines", "HIPAA EDI 837"],
+        delivery: [
+          { icon: "🔌", title: "API Integration (EHR-embedded)", desc: "REST/FHIR API serving code suggestions directly within Epic, Cerner, Meditech, or Allscripts coding workflows." },
+          { icon: "🖥️", title: "Standalone Coding Workbench", desc: "Purpose-built coding interface for high-volume facilities or specialties that want a dedicated AI-augmented coding environment." },
+          { icon: "🏢", title: "Outsourced Coding Service", desc: "Fully managed coding service combining our AI with credentialed medical coders for complete accuracy and liability coverage." }
+        ],
+        clients: [
+          "Health systems with large coding backlogs and revenue cycle management pressures",
+          "Pharma safety teams processing high volumes of adverse event narratives",
+          "Revenue cycle management companies building AI-augmented coding services",
+          "Specialty hospitals with complex coding profiles (oncology, cardiac, transplant)"
+        ]
+      },
+      {
+        id: "s18",
+        name: "Prior Authorization AI",
+        desc: "Intelligent prior authorization platform that automates PA request processing, payer policy matching, and denial management — reducing authorization time from days to minutes while significantly improving approval rates.",
+        tags: ["PA Automation", "Payer Policy", "Denial Management", "HIPAA EDI 278"],
+        metrics: [
+          { val: "70%", lbl: "Auto-approval rate" },
+          { val: "4 min", lbl: "Average PA processing time" },
+          { val: "60%", lbl: "Reduction in denial rates" },
+          { val: "24/7", lbl: "Submission capability" }
+        ],
+        workflow: [
+          { name: "Receipt", sub: "PA request intake" },
+          { name: "Clinical Match", sub: "Criteria verification" },
+          { name: "Payer Rules", sub: "Policy database match" },
+          { name: "Auto-decide", sub: "Approval or escalation" },
+          { name: "Denial Mgmt", sub: "Denial categorization" },
+          { name: "Appeals", sub: "Clinical letter generation" }
+        ],
+        modules: [
+          { icon: "📚", color: "#EFF6FF", name: "Payer Policy Ingestion Engine", desc: "Continuously ingests and parses prior authorization policies from 500+ payers — converting PDF/web policies into structured clinical criteria rules that the matching engine can apply in real time against patient data.", tags: ["tg-blue", "tg-blue"], tagNames: ["500+ Payers", "Policy Parsing"] },
+          { icon: "🎯", color: "#ECFDF5", name: "Clinical Criteria Matcher", desc: "Retrieves relevant patient clinical data from EHR (diagnoses, labs, prior treatments, functional status) and evaluates it against the payer's published clinical criteria — identifying documentation gaps and auto-populating PA request forms.", tags: ["tg-teal", "tg-teal"], tagNames: ["EHR Integration", "FHIR CDS"] },
+          { icon: "🤖", color: "#FFFBEB", name: "Auto-submission Agent", desc: "Autonomous agent that submits electronic PA requests via HIPAA EDI 278, payer portals, and ePA platforms (CoverMyMeds, Surescripts) — handling form completion, attachments, and follow-up status tracking without manual intervention.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["EDI 278", "CoverMyMeds", "ePA"] },
+          { icon: "📊", color: "#F5F3FF", name: "Denial Pattern Analyzer", desc: "ML analysis of denial patterns by payer, diagnosis, drug/device, and clinical criteria — identifying systemic denial reasons, documentation deficiencies, and payer-specific quirks that enable proactive denial prevention.", tags: ["tg-purple", "tg-gray"], tagNames: ["Denial Analytics", "Pattern Mining"] },
+          { icon: "✍️", color: "#FFF1F0", name: "Appeals Letter Generator", desc: "GenAI-drafts peer-to-peer review letters and formal appeals that cite specific clinical evidence, published guidelines, and payer's own medical policies — significantly increasing appeal overturn rates versus generic appeal submissions.", tags: ["tg-coral", "tg-gray"], tagNames: ["GenAI Appeals", "P2P Letters"] }
+        ],
+        standards: ["CMS PA Guidelines", "AMA PA Best Practices", "HIPAA EDI X12 278", "NCQA Utilization Management Standards", "State PA Reform Regulations", "21st Century Cures Act (PA APIs)"],
+        delivery: [
+          { icon: "🔌", title: "EHR-integrated PA Agent", desc: "Embedded within Epic, Cerner, or Allscripts order workflows — PA initiated automatically at point of ordering with no additional steps for clinicians." },
+          { icon: "🖥️", title: "Standalone PA Platform", desc: "Purpose-built PA management system for specialty practices, patient services teams, or hospital PA departments." },
+          { icon: "🏢", title: "Managed PA Service", desc: "Fully outsourced PA function combining AI automation with PA specialists — taking complete accountability for approval rates and turnaround times." }
+        ],
+        clients: [
+          "Specialty pharma patient services teams managing PA for high-cost biologics and specialty drugs",
+          "Hospitals and specialty practices with high PA burden (oncology, cardiology, neurology)",
+          "Medtech companies supporting PA for implantable devices and diagnostic procedures",
+          "Payer organizations modernizing their utilization management workflow"
+        ]
+      },
+      {
+        id: "s19",
+        name: "Supply Chain Demand Forecasting",
+        desc: "AI-powered pharmaceutical supply chain platform that combines demand sensing, statistical forecasting, and inventory optimization — reducing stockouts and excess inventory while meeting stringent GDP compliance requirements.",
+        tags: ["Demand Sensing", "S&OP", "GDP", "Inventory Optimization"],
+        metrics: [
+          { val: "30%", lbl: "Reduction in stockouts" },
+          { val: "25%", lbl: "Reduction in excess inventory" },
+          { val: "12 months", lbl: "Forward forecast horizon" },
+          { val: "Multi-SKU", lbl: "Portfolio-level optimization" }
+        ],
+        workflow: [
+          { name: "Signal Aggregation", sub: "Sales, orders, market data" },
+          { name: "Baseline", sub: "Statistical model fitting" },
+          { name: "ML Forecast", sub: "Ensemble prediction" },
+          { name: "Inventory Opt.", sub: "Safety stock calculation" },
+          { name: "S&OP Integration", sub: "Plan consensus & approval" },
+          { name: "Learning", sub: "Continuous model refinement" }
+        ],
+        modules: [
+          { icon: "📡", color: "#EFF6FF", name: "Multi-signal Demand Sensing", desc: "Integrates diverse demand signals — distributor sell-out data, POS data, prescription trends (IQVIA, Symphony Health), social epidemiology signals, and HCP prescribing patterns — for market-sensitive short-term forecasts.", tags: ["tg-blue", "tg-blue"], tagNames: ["IQVIA Data", "Prescription Trends"] },
+          { icon: "🤖", color: "#ECFDF5", name: "Statistical + ML Ensemble Forecast", desc: "Combines classical statistical methods (ARIMA, Croston for intermittent demand, Holt-Winters) with gradient boosting and deep learning (N-BEATS, Temporal Fusion Transformer) into an ensemble that outperforms any single method.", tags: ["tg-teal", "tg-teal", "tg-teal"], tagNames: ["N-BEATS", "Ensemble", "ARIMA"] },
+          { icon: "📦", color: "#FFFBEB", name: "Inventory Optimization Engine", desc: "Multi-echelon inventory optimization that calculates safety stock, reorder points, and order quantities across manufacturing, distribution, and market levels — accounting for shelf-life constraints, minimum batch sizes, and GDP storage requirements.", tags: ["tg-amber", "tg-amber"], tagNames: ["Multi-echelon", "Shelf-life Aware"] },
+          { icon: "🚨", color: "#F5F3FF", name: "Shortage Risk Alerting", desc: "Early warning system that identifies emerging supply risks 8–12 weeks in advance — API shortage signals, supplier capacity alerts, demand spikes from epidemic/epidemic events — enabling proactive response before stockouts occur.", tags: ["tg-purple", "tg-gray"], tagNames: ["Early Warning", "API Shortage"] },
+          { icon: "📊", color: "#FFF1F0", name: "S&OP Reporting Dashboard", desc: "Executive S&OP dashboard presenting consensus forecast, risk scenarios, inventory positions, fill rate performance, and exception management — integrated with monthly S&OP/IBP review process and ERP workflows.", tags: ["tg-coral", "tg-gray"], tagNames: ["S&OP", "IBP Integration"] }
+        ],
+        standards: ["EU GDP Guidelines (2013/C 343/01)", "WHO GDP Guidelines", "DSCSA Supply Chain Requirements", "ICH Q10", "GS1 Healthcare Standards", "ISO 28001"],
+        delivery: [
+          { icon: "🔌", title: "ERP/SAP Integration", desc: "Native integration with SAP IBP, SAP APO, Oracle Demantra, or Blue Yonder — augmenting your existing planning platform with AI forecasting intelligence." },
+          { icon: "🖥️", title: "Standalone Forecasting Platform", desc: "Cloud-based demand planning platform for pharma companies without enterprise planning systems or needing a separate analytics layer." },
+          { icon: "🤝", title: "Supply Chain Consulting + AI", desc: "Process redesign, S&OP maturity uplift, and AI implementation combined — for organizations modernizing their entire supply planning function." }
+        ],
+        clients: [
+          "Pharma manufacturers managing complex global product portfolios with multiple market supply chains",
+          "Hospital pharmacy systems managing formulary drug inventory and shortage planning",
+          "Medical device distributors managing complex SKU portfolios with demand volatility",
+          "Generic manufacturers navigating supply uncertainty and raw material constraints"
+        ]
+      },
+      {
+        id: "s20",
+        name: "Shop Floor & Manufacturing AI",
+        desc: "Real-time AI monitoring and optimization platform for pharmaceutical and medtech manufacturing — detecting process deviations, predicting quality failures, and automating electronic batch record generation for GMP compliance.",
+        tags: ["PAT", "OEE", "ICH Q8/Q9/Q10", "GMP"],
+        metrics: [
+          { val: "40%", lbl: "Reduction in batch failures" },
+          { val: "Real-time", lbl: "OEE monitoring & alerting" },
+          { val: "Predictive", lbl: "Quality release assessment" },
+          { val: "50%", lbl: "Reduction in eBR review time" }
+        ],
+        workflow: [
+          { name: "Sensor Ingest", sub: "SCADA/DCS/IoT data" },
+          { name: "Process Monitor", sub: "Real-time CPP tracking" },
+          { name: "Anomaly Detect", sub: "Statistical & ML deviation" },
+          { name: "CQA Alert", sub: "Quality attribute prediction" },
+          { name: "eBR Generation", sub: "Auto-populated batch record" },
+          { name: "Analytics", sub: "OEE, yield, deviation trends" }
+        ],
+        modules: [
+          { icon: "📡", color: "#EFF6FF", name: "Real-time Process Monitoring", desc: "Integrates with SCADA, DCS, MES, and IoT sensors to provide unified real-time visibility across all Critical Process Parameters (CPPs) — with configurable alert limits, golden batch comparison, and SPC chart monitoring.", tags: ["tg-blue", "tg-blue", "tg-gray"], tagNames: ["SCADA/DCS", "CPP Monitor", "SPC"] },
+          { icon: "🔍", color: "#ECFDF5", name: "Anomaly & Drift Detection", desc: "Multivariate statistical process control (MSPC) and ML models detect subtle process drifts and anomalies that univariate control charts miss — providing early warning before deviations escalate to batch failures or OOS results.", tags: ["tg-teal", "tg-teal"], tagNames: ["MSPC", "PCA/PLS"] },
+          { icon: "🎯", color: "#FFFBEB", name: "CPP/CQA Predictor", desc: "Soft-sensor models that predict Critical Quality Attributes (dissolution, potency, particle size, purity) from process data in real time — enabling in-process quality decisions and reducing reliance on costly end-of-batch testing.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["Soft Sensors", "PAT", "CQA"] },
+          { icon: "📋", color: "#F5F3FF", name: "Electronic Batch Record (eBR) AI", desc: "AI auto-populates electronic batch records from process historian data, instrument readings, and operator inputs — checking completeness, flagging inconsistencies, and dramatically reducing batch record review and release time.", tags: ["tg-purple", "tg-purple"], tagNames: ["eBR Auto-populate", "21 CFR 11"] },
+          { icon: "📈", color: "#FFF1F0", name: "OEE & Downtime Analytics", desc: "Overall Equipment Effectiveness tracking with automated downtime categorization, root cause classification, and predictive maintenance alerts — identifying chronic losses and equipment reliability risks before they impact production schedules.", tags: ["tg-coral", "tg-gray"], tagNames: ["OEE", "Predictive Maintenance"] }
+        ],
+        standards: ["21 CFR Part 211", "ICH Q8(R2)/Q9/Q10", "FDA PAT Guidance", "EU GMP Annex 11", "ISA-95", "GAMP 5", "ISA-88 (Batch Control)", "ISO 22400 (OEE)"],
+        delivery: [
+          { icon: "🔌", title: "MES/SCADA Integration", desc: "Layer our AI monitoring and analytics on top of your existing MES (Rockwell Plex, Siemens Opcenter, Werum PAS-X) and SCADA infrastructure." },
+          { icon: "🖥️", title: "Standalone Manufacturing Intelligence", desc: "Deployed as an independent manufacturing intelligence platform collecting data directly from process equipment and historians." },
+          { icon: "🤝", title: "Process Optimization Consulting", desc: "Hands-on process analytical technology consulting combined with AI tooling — for facilities targeting PAT-enabled real-time release." }
+        ],
+        clients: [
+          "API and drug product manufacturers targeting batch failure reduction and yield improvement",
+          "Bioprocess and biomanufacturing facilities managing complex biological process variability",
+          "Contract manufacturing organizations building competitive differentiation through quality performance",
+          "Manufacturers targeting FDA real-time release testing (RTRt) approval"
+        ]
+      },
+      {
+        id: "s21",
+        name: "Complaint & CAPA Agent",
+        desc: "End-to-end agentic system that receives, classifies, investigates, and closes product complaints and CAPAs — with automated MDR/Vigilance reportability assessment and complete regulatory traceability.",
+        tags: ["MDR", "21 CFR 803", "EU Vigilance", "CAPA"],
+        metrics: [
+          { val: "<24hr", lbl: "Complaint classification time" },
+          { val: "90%", lbl: "Auto-routing accuracy" },
+          { val: "100%", lbl: "MDR/Vigilance reportability assessed" },
+          { val: "Full", lbl: "21 CFR / ISO 13485 traceability" }
+        ],
+        workflow: [
+          { name: "Receipt", sub: "Multi-channel complaint intake" },
+          { name: "Classify", sub: "Product, event & severity" },
+          { name: "Reportability", sub: "MDR/Vigilance assessment" },
+          { name: "Investigate", sub: "Root cause AI assistance" },
+          { name: "CAPA", sub: "Action planning & tracking" },
+          { name: "Effectiveness", sub: "Verification monitoring" }
+        ],
+        modules: [
+          { icon: "📥", color: "#EFF6FF", name: "Complaint Ingestion & Classification", desc: "Multi-channel complaint intake (call center, web form, CRM, field service) with NLP-based classification by product line, event type, severity, and geographic origin — automatically enriched with product master data and complaint history.", tags: ["tg-blue", "tg-blue"], tagNames: ["Multi-channel", "NLP Classification"] },
+          { icon: "⚖️", color: "#ECFDF5", name: "MDR/Vigilance Reportability Assessment", desc: "AI evaluates each complaint against 21 CFR Part 803 (MDR), EU MDR Article 87 (Vigilance), and Health Canada MDR reporting criteria — generating a documented reportability decision tree with regulatory citations and recommended submission timelines.", tags: ["tg-teal", "tg-teal", "tg-teal"], tagNames: ["MDR 803", "EU Vigilance", "Health Canada"] },
+          { icon: "🔬", color: "#FFFBEB", name: "Root Cause Analysis AI", desc: "AI-assisted RCA using fishbone/Ishikawa diagramming, fault tree analysis, and comparison against historical complaint patterns — generating structured investigation reports with probable root causes ranked by evidence strength.", tags: ["tg-amber", "tg-gray"], tagNames: ["Fishbone", "FTA"] },
+          { icon: "🔧", color: "#F5F3FF", name: "CAPA Planning & Tracking", desc: "AI recommends corrective and preventive actions based on root cause findings and regulatory best practices — with automated task assignment, deadline tracking, escalation alerts, and integration with the broader QMS CAPA system.", tags: ["tg-purple", "tg-purple"], tagNames: ["CAPA Recommendation", "QMS Integration"] },
+          { icon: "✅", color: "#FFF1F0", name: "Effectiveness Check Monitor", desc: "Automated post-CAPA surveillance that monitors complaint recurrence rates, process KPIs, and quality indicators to verify CAPA effectiveness — generating documented effectiveness check reports at defined time intervals.", tags: ["tg-coral", "tg-gray"], tagNames: ["Effectiveness", "Recurrence Monitor"] }
+        ],
+        standards: ["21 CFR Part 803 (MDR)", "21 CFR Part 820.198 (Complaint Files)", "EU MDR 2017/745 Article 87", "ISO 13485 Clause 8.2", "ICH Q10", "Health Canada MDR", "TGA Adverse Event Reporting"],
+        delivery: [
+          { icon: "🔌", title: "QMS Integration", desc: "Complaint and CAPA AI integrated into Veeva Vault QMS, MasterControl, ETQ, or TrackWise — augmenting existing workflows." },
+          { icon: "🖥️", title: "Standalone Complaint System", desc: "Purpose-built AI-native complaint management system with full MDR/Vigilance assessment, investigation, and CAPA tracking." },
+          { icon: "📋", title: "Regulatory Reporting Service", desc: "Managed MDR/Vigilance submission service — we prepare, review, and file all mandatory reports to FDA, EMA, and global authorities." }
+        ],
+        clients: [
+          "Medtech companies managing post-market product complaints with MDR reporting obligations",
+          "Pharma companies with complex adverse event and product complaint workflows",
+          "Companies under FDA Class II/III device recall or warning letter remediation",
+          "CMOs and CDMOs managing complaint handling across multiple client product lines"
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat5",
+    name: "Generative AI & Knowledge Management",
+    icon: "🧠",
+    iconClass: "ci-5",
+    services: [
+      {
+        id: "s22",
+        name: "Medical Literature Summarization",
+        desc: "AI-powered literature surveillance platform that monitors 30M+ PubMed articles, clinical trial registries, and preprint servers — delivering structured, evidence-graded summaries to medical, clinical, and regulatory teams daily.",
+        tags: ["PubMed", "GRADE Evidence", "PRISMA", "Daily Digest"],
+        metrics: [
+          { val: "30M+", lbl: "PubMed articles indexed" },
+          { val: "Daily", lbl: "Personalized digest delivery" },
+          { val: "12", lbl: "Therapeutic areas covered" },
+          { val: "95%", lbl: "Recall on key publications" }
+        ],
+        workflow: [
+          { name: "Monitor", sub: "Multi-source surveillance" },
+          { name: "Retrieve", sub: "Relevance-ranked article fetch" },
+          { name: "Filter", sub: "Therapeutic area & product match" },
+          { name: "Summarize", sub: "Structured AI summary generation" },
+          { name: "Grade", sub: "Evidence quality assessment" },
+          { name: "Deliver", sub: "Personalized digest & alerts" }
+        ],
+        modules: [
+          { icon: "📡", color: "#EFF6FF", name: "Multi-source Literature Monitor", desc: "Continuous surveillance across PubMed, Embase, Cochrane Library, ClinicalTrials.gov, WHO ICTRP, bioRxiv, medRxiv, and key society journals — with configurable search strategies maintained and updated by medical terminology AI.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["PubMed", "Embase", "ClinicalTrials.gov"] },
+          { icon: "🔬", color: "#ECFDF5", name: "Therapeutic Area Filter Engine", desc: "Multi-label classification models filter retrieved articles by product, target, disease, mechanism, study type, and regulatory relevance — ensuring teams receive only high-signal content rather than unmanageable keyword search dumps.", tags: ["tg-teal", "tg-gray"], tagNames: ["Multi-label", "Classification"] },
+          { icon: "📝", color: "#FFFBEB", name: "Structured Summary Generator", desc: "AI generates standardized structured summaries covering study design, population, intervention, primary outcomes, key secondary findings, safety signals, and clinical implications — in formats aligned to CONSORT and STROBE reporting standards.", tags: ["tg-amber", "tg-amber"], tagNames: ["CONSORT", "STROBE"] },
+          { icon: "⭐", color: "#F5F3FF", name: "Evidence Grading Layer", desc: "Applies GRADE methodology to classify evidence quality (high/moderate/low/very low) and recommendation strength for identified literature — enabling medical affairs and regulatory teams to quickly assess actionability of new findings.", tags: ["tg-purple", "tg-purple"], tagNames: ["GRADE", "Evidence Quality"] },
+          { icon: "📧", color: "#FFF1F0", name: "Custom Alert & Digest Builder", desc: "Configurable alert rules for breakthrough findings (first RCT, new safety signal, FDA decision, competitor label change) with daily/weekly digest emails, Slack/Teams integration, and a searchable literature archive with full-text access.", tags: ["tg-coral", "tg-gray"], tagNames: ["Alerts", "Digest Builder"] }
+        ],
+        standards: ["PRISMA 2020 Guidelines", "GRADE Evidence Framework", "CONSORT", "STROBE", "SPIRIT", "ICH E8/E9", "WHO Trial Registry Standards"],
+        delivery: [
+          { icon: "☁️", title: "SaaS Subscription", desc: "Cloud platform with team workspaces, configurable search strategies, digest scheduling, and literature archive." },
+          { icon: "🔌", title: "API Feed for Knowledge Platforms", desc: "Structured JSON/FHIR feed of classified, summarized literature integrated into your medical information system or DMS." },
+          { icon: "🏢", title: "Managed Medical Information Service", desc: "We configure, maintain, and curate the platform with a dedicated medical information specialist ensuring quality of summaries." }
+        ],
+        clients: [
+          "Medical affairs teams monitoring competitive landscape and evidence generation",
+          "Clinical development teams tracking emerging safety signals and endpoint validation",
+          "Regulatory teams watching for guidance-impacting publications and agency statements",
+          "Health economics teams monitoring HTA decisions and payer evidence requirements"
+        ]
+      },
+      {
+        id: "s23",
+        name: "Internal Regulatory Copilot",
+        desc: "Private GenAI assistant trained exclusively on your company's SOPs, regulatory dossiers, submission histories, and quality documents — enabling instant, source-cited answers to regulatory and quality questions without external data exposure.",
+        tags: ["RAG", "Private AI", "Veeva Integration", "21 CFR 11"],
+        metrics: [
+          { val: "Instant", lbl: "SOP and dossier search" },
+          { val: "90%", lbl: "Query resolution without escalation" },
+          { val: "Private", lbl: "No external data exposure" },
+          { val: "Cited", lbl: "Every answer sourced to document" }
+        ],
+        workflow: [
+          { name: "Ingest", sub: "SOPs, dossiers, submissions" },
+          { name: "Chunk & Embed", sub: "Semantic vector indexing" },
+          { name: "Index Build", sub: "Retrieval-augmented database" },
+          { name: "Query", sub: "User question processing" },
+          { name: "RAG Retrieve", sub: "Grounded document retrieval" },
+          { name: "Respond", sub: "Cited, grounded answer" }
+        ],
+        modules: [
+          { icon: "📚", color: "#EFF6FF", name: "Document Corpus Ingestion", desc: "Ingests all your internal document types — SOPs, work instructions, regulatory dossiers (eCTD modules), submission correspondence, CAPA records, batch records, and validation reports — with full metadata and version tracking.", tags: ["tg-blue", "tg-gray"], tagNames: ["eCTD Dossiers", "SOPs"] },
+          { icon: "🔍", color: "#ECFDF5", name: "Semantic Search Engine", desc: "Vector-based semantic search that finds conceptually relevant documents even when the user's query doesn't match exact keywords — retrieving relevant SOPs for 'what's our deviation procedure' even if the SOP is titled 'nonconformance management'.", tags: ["tg-teal", "tg-teal"], tagNames: ["Vector Search", "Semantic RAG"] },
+          { icon: "💬", color: "#FFFBEB", name: "RAG-based Q&A with Citations", desc: "Retrieval-Augmented Generation that grounds every answer in retrieved source documents — providing the exact SOP section, dossier module, or submission paragraph that supports the answer, with page and section references.", tags: ["tg-amber", "tg-amber"], tagNames: ["RAG", "Source Citations"] },
+          { icon: "🔐", color: "#F5F3FF", name: "Role-based Access Control", desc: "Granular permission system ensuring users only receive answers from documents they're authorized to access — QA staff see quality records, RA staff see regulatory dossiers, and manufacturing staff see production-relevant SOPs.", tags: ["tg-purple", "tg-purple"], tagNames: ["RBAC", "Data Governance"] },
+          { icon: "🔄", color: "#FFF1F0", name: "Feedback & Continuous Learning", desc: "User feedback loop that flags incorrect or incomplete answers, triggers human review, and retrains retrieval and ranking models — continuously improving answer accuracy as the document corpus and user queries evolve.", tags: ["tg-coral", "tg-gray"], tagNames: ["Feedback Loop", "RLHF"] }
+        ],
+        standards: ["21 CFR Part 11 (for validated deployment)", "EU Annex 11", "ISO 27001 (Information Security)", "GDPR", "SOC 2 Type II", "HIPAA (if PHI-adjacent)"],
+        delivery: [
+          { icon: "🏠", title: "Private Cloud Deployment", desc: "Deployed entirely within your cloud environment (AWS GovCloud, Azure, GCP) — no data leaves your infrastructure perimeter." },
+          { icon: "☁️", title: "SaaS (Data Isolated Tenant)", desc: "Hosted SaaS with complete tenant isolation, encryption at rest and in transit, and contractual data processing guarantees." },
+          { icon: "🔌", title: "SharePoint/Veeva/Confluence Integration", desc: "Connects to your existing DMS as the knowledge source — no document migration required, surface the copilot as a Teams or Veeva Vault extension." }
+        ],
+        clients: [
+          "Regulatory affairs departments with large dossier libraries across multiple products and markets",
+          "Quality teams needing instant access to correct SOP versions during manufacturing investigations",
+          "RA/QA onboarding and training programs for new staff",
+          "Companies managing knowledge continuity during high employee turnover in specialized functions"
+        ]
+      },
+      {
+        id: "s24",
+        name: "HCP Content Generation",
+        desc: "AI-powered content production platform that generates MLR-compliant promotional, educational, and medical materials for healthcare professionals — with built-in medical claim validation, label alignment, and global localization.",
+        tags: ["MLR", "GenAI", "PhRMA Code", "Veeva PromoMats"],
+        metrics: [
+          { val: "80%", lbl: "Reduction in content production time" },
+          { val: "MLR-ready", lbl: "Output format for review" },
+          { val: "Multi-channel", lbl: "Digital, print, rep-facing" },
+          { val: "50+", lbl: "Markets for localization" }
+        ],
+        workflow: [
+          { name: "Brief", sub: "Content requirements & claims" },
+          { name: "Claim Validate", sub: "Medical accuracy check" },
+          { name: "Generate", sub: "Multi-format content creation" },
+          { name: "MLR Review", sub: "Medical-legal-regulatory" },
+          { name: "Approval", sub: "Workflow & audit trail" },
+          { name: "Localize", sub: "Market adaptation & deploy" }
+        ],
+        modules: [
+          { icon: "⚖️", color: "#EFF6FF", name: "Medical Claim Validator", desc: "AI validates each promotional claim against the approved product label, published clinical data, and regulatory advertising guidance — flagging unsupported claims, comparative claims requiring substantiation, and superiority language requiring disclosure.", tags: ["tg-blue", "tg-blue"], tagNames: ["Label Alignment", "Claim Validation"] },
+          { icon: "✍️", color: "#ECFDF5", name: "Promotional Content Generator", desc: "GenAI creates detail aids, e-detailing modules, print leave-behinds, patient education materials, congress booth content, and speaker slide decks — all anchored to approved claims, brand guidelines, and therapeutic area messaging.", tags: ["tg-teal", "tg-gray"], tagNames: ["Detail Aid", "e-Detailing"] },
+          { icon: "⚙️", color: "#FFFBEB", name: "MLR Workflow Integration", desc: "Pre-built integration with Veeva PromoMats, Zinc, and Aprimo — routing AI-generated content directly into your MLR review workflow with complete annotation, claim reference linking, and change tracking for medical, legal, and regulatory reviewers.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["Veeva PromoMats", "Zinc", "Aprimo"] },
+          { icon: "✅", color: "#F5F3FF", name: "Regulatory Label Alignment Check", desc: "Automated real-time comparison of content against the current approved label — flagging off-label language, missing required safety information (ISI/brief summary), and outdated efficacy data as label updates are incorporated.", tags: ["tg-purple", "tg-purple"], tagNames: ["ISI Check", "Label Current"] },
+          { icon: "🌍", color: "#FFF1F0", name: "Localization Engine (50+ Markets)", desc: "AI-powered translation and local market adaptation — incorporating country-specific prescribing information, national regulatory requirements (e.g., ABPI in UK, AIFA in Italy), and local healthcare system context.", tags: ["tg-coral", "tg-coral"], tagNames: ["50+ Markets", "Country-specific PI"] }
+        ],
+        standards: ["FDA 21 CFR Part 202 (Rx Advertising)", "EU Directive 2001/83/EC", "PhRMA Code", "EFPIA Code", "ABPI Code (UK)", "PAAB (Canada)", "PMDA Promotional Guidelines"],
+        delivery: [
+          { icon: "🔌", title: "Integrated into Veeva PromoMats", desc: "AI content generation embedded within PromoMats — content created, referenced, and submitted for MLR without leaving the platform." },
+          { icon: "🖥️", title: "Standalone Content Production Platform", desc: "Independent AI content studio used by medical communications agencies or brand teams with flexible MLR submission output." },
+          { icon: "⚡", title: "Full MLR Acceleration Service", desc: "End-to-end managed service: brief in → MLR-ready content out, with our medical writers working alongside AI tooling." }
+        ],
+        clients: [
+          "Brand teams launching new products or indications needing rapid content buildout",
+          "Medical education teams producing CME content and disease awareness materials",
+          "Global pharma companies managing multi-market promotional campaigns with local adaptation",
+          "Medical communications agencies building AI-augmented content production capabilities"
+        ]
+      },
+      {
+        id: "s25",
+        name: "Medical Affairs Chatbot",
+        desc: "Compliant GenAI assistant for Medical Science Liaisons and HCPs that surfaces approved product information, clinical evidence, and safety data — with full audit trail, off-label safeguards, and CRM integration.",
+        tags: ["MSL", "GenAI", "PhRMA Compliance", "Veeva CRM"],
+        metrics: [
+          { val: "24/7", lbl: "Availability for HCP queries" },
+          { val: "Label-grounded", lbl: "All responses approved" },
+          { val: "<2 sec", lbl: "Response time" },
+          { val: "Full", lbl: "Interaction audit trail" }
+        ],
+        workflow: [
+          { name: "Query Receipt", sub: "MSL or HCP question input" },
+          { name: "Intent Classify", sub: "On/off-label detection" },
+          { name: "Evidence Retrieve", sub: "Label, publications, dossier" },
+          { name: "Generate", sub: "Grounded response drafting" },
+          { name: "Compliance Check", sub: "Off-label & safety review" },
+          { name: "Deliver & Log", sub: "Response + interaction record" }
+        ],
+        modules: [
+          { icon: "💬", color: "#EFF6FF", name: "HCP/MSL Query Interface", desc: "Conversational AI interface accessible via mobile app, web portal, or embedded in Veeva CRM — optimized for real-world MSL field interactions and HCP portal self-service. Supports natural language questions about mechanism, clinical data, dosing, and safety.", tags: ["tg-blue", "tg-blue"], tagNames: ["Mobile App", "Veeva CRM"] },
+          { icon: "📚", color: "#ECFDF5", name: "Label & Publication Knowledge Base", desc: "Curated, version-controlled knowledge base comprising current US PI, SmPC, IBs, published clinical trial results, congress presentations, and company data on file — with automatic updates when label changes are approved.", tags: ["tg-teal", "tg-teal"], tagNames: ["US PI", "SmPC"] },
+          { icon: "🚧", color: "#FFFBEB", name: "Off-label Safeguards & Flagging", desc: "Automated classification of queries as on-label, off-label, or ambiguous — with configurable escalation protocols for off-label requests to qualified medical affairs professionals and documentation of all off-label query handling per PhRMA guidance.", tags: ["tg-amber", "tg-amber"], tagNames: ["Off-label Detect", "PhRMA"] },
+          { icon: "📋", color: "#F5F3FF", name: "Interaction Logging & Reporting", desc: "Complete audit trail of every interaction — question text, retrieved sources, generated response, MSL reviewer actions, and HCP identifier — providing regulatory defensibility and enabling medical affairs analytics on query patterns.", tags: ["tg-purple", "tg-gray"], tagNames: ["Audit Trail", "MI Analytics"] },
+          { icon: "🔗", color: "#FFF1F0", name: "CRM Integration (Veeva, Salesforce)", desc: "Bidirectional integration with Veeva CRM and Salesforce Health Cloud — logging all medical information interactions to the HCP record, surfacing query trends for MSL territory planning, and triggering follow-up workflows.", tags: ["tg-coral", "tg-coral"], tagNames: ["Veeva CRM", "Salesforce"] }
+        ],
+        standards: ["FDA 21 CFR Part 312 (IND data)", "PhRMA/EFPIA Unsolicited Request Guidelines", "MSL Society Best Practices", "GDPR (EU HCP interactions)", "HIPAA", "PhRMA Code on Interactions with Healthcare Professionals"],
+        delivery: [
+          { icon: "📱", title: "MSL-facing Mobile App", desc: "Native iOS/Android app for field MSLs — offline-capable with sync, optimized for rapid HCP conversation support." },
+          { icon: "🔌", title: "HCP Portal Integration", desc: "Embedded chatbot within your HCP professional portal or medical information website — providing self-service query resolution." },
+          { icon: "📞", title: "Call Center Augmentation", desc: "Real-time AI assist for medical information call center agents — surfacing relevant information and suggested responses during live HCP calls." }
+        ],
+        clients: [
+          "Medical affairs teams at pharma companies with large MSL field forces",
+          "Companies launching complex specialty products requiring deep HCP education",
+          "Hospital formulary committees and pharmacy & therapeutics committees seeking product information",
+          "MSL organizations managing multiple therapeutic areas across large geographies"
+        ]
+      },
+      {
+        id: "s26",
+        name: "Clinical Decision Support",
+        desc: "AI-powered clinical decision support system embedded at the point-of-care — delivering evidence-based treatment recommendations, drug interaction alerts, dosing guidance, and guideline-aligned clinical pathways within the EHR workflow.",
+        tags: ["CDS Hooks", "FHIR", "EHR-embedded", "NCCN/ACC/AHA"],
+        metrics: [
+          { val: "EHR-native", lbl: "Embedded delivery via CDS Hooks" },
+          { val: "60%", lbl: "Reduction in preventable adverse events" },
+          { val: "10,000+", lbl: "Clinical guidelines in scope" },
+          { val: "HIPAA", lbl: "Full compliance, no data egress" }
+        ],
+        workflow: [
+          { name: "Data Retrieve", sub: "Patient EHR context via FHIR" },
+          { name: "Context Analyze", sub: "Clinical scenario recognition" },
+          { name: "Guideline Match", sub: "Evidence & pathway lookup" },
+          { name: "Recommend", sub: "Ranked recommendation generation" },
+          { name: "Alert Deliver", sub: "EHR workflow CDS card" },
+          { name: "Track Outcome", sub: "Accept/override & outcome log" }
+        ],
+        modules: [
+          { icon: "🏥", color: "#EFF6FF", name: "Patient Context Analyzer", desc: "Retrieves and synthesizes relevant patient data from EHR via FHIR R4 — active problem list, medication list, lab results, allergy history, prior procedures, and social determinants — building a complete clinical context for recommendation generation.", tags: ["tg-blue", "tg-blue"], tagNames: ["FHIR R4", "EHR Data"] },
+          { icon: "📖", color: "#ECFDF5", name: "Clinical Guideline & Evidence Matcher", desc: "Matches the patient clinical scenario to the most applicable, current guidelines from NCCN, ACC/AHA, NICE, ASCO, IDSA, and society-specific pathways — with version tracking ensuring recommendations always reflect the most current evidence.", tags: ["tg-teal", "tg-teal", "tg-teal"], tagNames: ["NCCN", "ACC/AHA", "NICE"] },
+          { icon: "💊", color: "#FFFBEB", name: "Drug-Drug / Drug-Disease Interaction Checker", desc: "Real-time pharmacological interaction checking using comprehensive interaction databases (DrugBank, FDA, clinical literature) — prioritized by clinical severity and contextualized to the individual patient's conditions and organ function.", tags: ["tg-amber", "tg-amber"], tagNames: ["DDI Checking", "DrugBank"] },
+          { icon: "📐", color: "#F5F3FF", name: "Dosing Recommendation Engine", desc: "Patient-specific dosing calculations accounting for renal function (CrCl/eGFR), hepatic impairment (Child-Pugh), weight/BSA, age, pharmacogenomics (CYP genotype), and drug interactions — with hard alerts for potentially dangerous doses.", tags: ["tg-purple", "tg-purple"], tagNames: ["Renal Dosing", "Pharmacogenomics"] },
+          { icon: "🔗", color: "#FFF1F0", name: "EHR Alert & Workflow Integration", desc: "Delivers recommendations as HL7 FHIR CDS Hooks cards within Epic, Cerner, and other EHR workflows — designed for minimal alert fatigue through severity-based prioritization, one-click ordering, and clinician feedback loops.", tags: ["tg-coral", "tg-coral"], tagNames: ["CDS Hooks", "Epic/Cerner"] }
+        ],
+        standards: ["HL7 FHIR CDS Hooks 2.0", "FHIR R4", "HL7 CQL (Clinical Quality Language)", "SNOMED CT", "NCCN Clinical Practice Guidelines", "ACC/AHA Guidelines", "ASHP/ISMP Medication Safety Standards", "HIPAA"],
+        delivery: [
+          { icon: "🔌", title: "EHR-embedded (CDS Hooks)", desc: "Standards-based integration via HL7 FHIR CDS Hooks — works with any CDS Hooks-compliant EHR including Epic, Cerner, and Allscripts." },
+          { icon: "🖥️", title: "Standalone CDS Platform", desc: "Browser-based CDS tool for settings without CDS Hooks-compatible EHRs, or for specific high-risk workflow augmentation." },
+          { icon: "💊", title: "Pharmacy/Clinical Workflow Integration", desc: "CDS embedded within pharmacy dispensing systems, clinical pharmacist review workflows, and medication reconciliation processes." }
+        ],
+        clients: [
+          "Health systems reducing preventable adverse drug events and medication errors across inpatient settings",
+          "Oncology centers needing NCCN-aligned treatment pathway support for complex regimen selection",
+          "Specialty clinics managing complex multi-drug regimens in HIV, transplant, and rare disease populations",
+          "Health systems building AI-augmented antimicrobial stewardship programs"
+        ]
+      }
+    ]
+  }
+];
+
+// ── BUILD SIDEBAR ──
+const catListEl = document.getElementById('cat-list');
+CATALOG.forEach((cat, ci) => {
+  const grp = document.createElement('div');
+  grp.className = 'cat-group';
+  grp.innerHTML = `
+    <div class="cat-header${ci === 0 ? ' open' : ''}" onclick="toggleCat(this)" data-cat="${cat.id}">
+      <div class="cat-left">
+        <div class="cat-icon ${cat.iconClass}">${cat.icon}</div>
+        <span class="cat-name">${cat.name}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="cat-count">${cat.services.length}</span>
+        <span class="cat-chevron">▼</span>
+      </div>
+    </div>
+    <div class="cat-services${ci === 0 ? ' open' : ''}">
+      ${cat.services.map(svc => `
+        <div class="svc-item" onclick="showService('${svc.id}')" data-id="${svc.id}">
+          <span class="svc-dot"></span>
+          <span class="svc-name">${svc.name}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  catListEl.appendChild(grp);
+});
+
+function toggleCat(header) {
+  header.classList.toggle('open');
+  const svcs = header.nextElementSibling;
+  svcs.classList.toggle('open');
+}
+
+// ── SHOW SERVICE ──
+const emptyState = document.getElementById('empty-state');
+const detailPanel = document.getElementById('detail-panel');
+
+function showService(id) {
+  const cat = CATALOG.find(c => c.services.some(s => s.id === id));
+  const svc = cat.services.find(s => s.id === id);
+  if (!svc) return;
+
+  document.querySelectorAll('.svc-item').forEach(el => el.classList.remove('active'));
+  document.querySelector(`[data-id="${id}"]`).classList.add('active');
+
+  emptyState.style.display = 'none';
+  detailPanel.style.display = 'block';
+  detailPanel.style.animation = 'none';
+  void detailPanel.offsetWidth;
+  detailPanel.style.animation = 'fadeSlide .35s ease';
+
+  const tagColors = { 'tg-blue': 'tag tg-blue', 'tg-teal': 'tag tg-teal', 'tg-amber': 'tag tg-amber', 'tg-purple': 'tag tg-purple', 'tg-coral': 'tag tg-coral', 'tg-gray': 'tag tg-gray' };
+
+  detailPanel.innerHTML = `
+    <div class="detail-hero">
+      <div class="hero-breadcrumb">${cat.icon} <span>${cat.name}</span></div>
+      <h1 class="hero-title">${svc.name}</h1>
+      <p class="hero-desc">${svc.desc}</p>
+      <div class="hero-tags">${svc.tags.map(t => `<span class="hero-tag">${t}</span>`).join('')}</div>
+    </div>
+
+    <div class="metrics-row">
+      ${svc.metrics.map(m => `<div class="metric-card"><div class="metric-val">${m.val}</div><div class="metric-lbl">${m.lbl}</div></div>`).join('')}
+    </div>
+
+    <div class="section">
+      <div class="section-title">End-to-end workflow</div>
+      <div class="workflow-steps">
+        ${svc.workflow.map((w, i) => `
+          <div class="wf-step">
+            <div class="wf-num">${i + 1}</div>
+            <div class="wf-name">${w.name}</div>
+            <div class="wf-sub">${w.sub}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Service modules</div>
+      <div class="modules-grid">
+        ${svc.modules.map(m => `
+          <div class="mod-card">
+            <div class="mod-head">
+              <div class="mod-icon-wrap" style="background:${m.color}">${m.icon}</div>
+              <div class="mod-title">${m.name}</div>
+            </div>
+            <div class="mod-desc">${m.desc}</div>
+            <div class="mod-tags">${m.tags.map((t, i) => `<span class="${tagColors[t] || 'tag tg-gray'}">${m.tagNames[i]}</span>`).join('')}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Regulatory standards & frameworks</div>
+      <div class="standards-wrap">
+        ${svc.standards.map(s => `<span class="std-pill">${s}</span>`).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Delivery model options</div>
+      <div class="delivery-grid">
+        ${svc.delivery.map(d => `
+          <div class="del-card">
+            <div class="del-icon">${d.icon}</div>
+            <div class="del-title">${d.title}</div>
+            <div class="del-desc">${d.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Ideal client profile</div>
+      <div class="clients-list">
+        ${svc.clients.map(c => `
+          <div class="client-item">
+            <div class="client-check">✓</div>
+            <span>${c}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── SEARCH ──
+function filterSearch(query) {
+  const q = query.toLowerCase().trim();
+  document.querySelectorAll('.svc-item').forEach(el => {
+    const name = el.querySelector('.svc-name').textContent.toLowerCase();
+    el.style.display = (!q || name.includes(q)) ? '' : 'none';
+  });
+  if (!q) {
+    document.querySelectorAll('.cat-services').forEach(el => { el.style.display = ''; });
+    return;
+  }
+  document.querySelectorAll('.cat-group').forEach(grp => {
+    const svcs = grp.querySelector('.cat-services');
+    const visible = [...svcs.querySelectorAll('.svc-item')].some(el => el.style.display !== 'none');
+    svcs.style.display = visible ? 'block' : 'none';
+    grp.querySelector('.cat-header').classList.toggle('open', visible);
+  });
+}
+</script>
+</body>
+</html>
