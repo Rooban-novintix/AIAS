@@ -101,6 +101,7 @@
   .ci-3 { background: rgba(29,185,122,0.15); color: var(--teal); }
   .ci-4 { background: rgba(245,158,11,0.15); color: #FCD34D; }
   .ci-5 { background: rgba(239,108,94,0.15); color: #FCA5A5; }
+  .ci-6 { background: rgba(16,185,129,0.15); color: #34D399; }
   .cat-name { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.7); letter-spacing: 0.04em; line-height: 1.3; }
   .cat-count { font-size: 10px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); padding: 2px 7px; border-radius: 10px; }
   .cat-chevron { font-size: 12px; color: rgba(255,255,255,0.3); transition: transform .25s; }
@@ -304,7 +305,7 @@
   <div id="cat-list"></div>
 
   <div class="sidebar-footer">
-    <p>26 AI services across 5 categories.<br/>Click any service to view full details.</p>
+    <p>31 AI services across 6 categories.<br/>Click any service to view full details.</p>
   </div>
 </nav>
 
@@ -315,8 +316,8 @@
     <h2>AI Services Catalog</h2>
     <p>Select any service from the sidebar to explore its full scope, modules, regulatory standards, and delivery model.</p>
     <div class="empty-chips">
-      <span class="empty-chip">📁 5 Categories</span>
-      <span class="empty-chip">⚙️ 26 AI Services</span>
+      <span class="empty-chip">📁 6 Categories</span>
+      <span class="empty-chip">⚙️ 31 AI Services</span>
       <span class="empty-chip">🏥 Pharma & Medtech</span>
       <span class="empty-chip">✅ Regulated Industries</span>
     </div>
@@ -328,14 +329,14 @@
 const CATALOG = [
   {
     id: "cat1",
-    name: "Data Migration & Modernization",
-    icon: "🗄️",
+    name: "Change Management & Change Control",
+    icon: "??",
     iconClass: "ci-1",
     services: [
       {
         id: "s1",
-        name: "EHR/EMR Data Migration",
-        desc: "AI-assisted migration of legacy electronic health and medical records to modern cloud-native platforms with full data integrity validation, FHIR transformation, and zero compliance violations.",
+        name: "Healthcare Data Migration",
+        desc: "AI-assisted migration of legacy electronic health and medical records, clinical databases, and healthcare data assets to modern cloud-native platforms — with full data integrity validation, FHIR transformation, and zero compliance violations.",
         tags: ["FHIR R4", "HIPAA", "HL7", "Cloud Migration"],
         metrics: [
           { val: "99.9%", lbl: "Data integrity guarantee" },
@@ -374,8 +375,8 @@ const CATALOG = [
       },
       {
         id: "s2",
-        name: "LIMS/LIS System Migration",
-        desc: "Validated migration of laboratory information and management system data with full ALCOA+ compliance, complete chain of custody, and automated IQ/OQ/PQ documentation for GxP environments.",
+        name: "Laboratory System Migration",
+        desc: "Validated migration of laboratory information and management system data — including LIMS, LIS, and instrument data — with full ALCOA+ compliance, complete chain of custody, and automated IQ/OQ/PQ documentation for GxP environments.",
         tags: ["ALCOA+", "GAMP 5", "21 CFR Part 11", "ISO 17025"],
         metrics: [
           { val: "ALCOA+", lbl: "Full compliance guaranteed" },
@@ -414,7 +415,7 @@ const CATALOG = [
       {
         id: "s3",
         name: "Clinical Trial Data Migration",
-        desc: "CDISC-compliant migration of historical clinical trial datasets from legacy EDC systems and paper records to submission-ready SDTM/ADaM formats, enabling faster regulatory submissions and asset in-licensing.",
+        desc: "CDISC-compliant migration and transformation of historical clinical trial datasets from legacy EDC systems, paper records, and proprietary formats to submission-ready SDTM/ADaM formats — enabling faster regulatory submissions and asset in-licensing.",
         tags: ["CDISC SDTM", "ADaM", "Define-XML", "FDA Ready"],
         metrics: [
           { val: "CDISC", lbl: "100% compliant output format" },
@@ -452,8 +453,8 @@ const CATALOG = [
       },
       {
         id: "s4",
-        name: "Medical Device Data Integration",
-        desc: "Connect heterogeneous medical device outputs — wearables, imaging systems, diagnostic equipment, and implantables — to EHRs, analytics platforms, and post-market surveillance systems via standardized interfaces.",
+        name: "Medical Device & IoT Data Integration",
+        desc: "Connect and migrate heterogeneous medical device outputs — wearables, imaging systems, diagnostic equipment, IoT sensors, and implantables — to EHRs, analytics platforms, and post-market surveillance systems via standardized interfaces.",
         tags: ["HL7 FHIR", "DICOM", "UDI", "MDR Article 83"],
         metrics: [
           { val: "Real-time", lbl: "Data stream integration" },
@@ -491,8 +492,8 @@ const CATALOG = [
       },
       {
         id: "s5",
-        name: "Regulatory Submission Archive Migration",
-        desc: "Transform paper-based, CD-ROM, and legacy electronic regulatory submission archives into validated, searchable, eCTD-structured digital repositories ready for ingestion into modern document management systems.",
+        name: "Regulatory Document & Archive Migration",
+        desc: "Transform paper-based, CD-ROM, and legacy electronic regulatory submission archives into validated, searchable, eCTD-structured digital repositories — ready for ingestion into modern document management systems and ongoing regulatory operations.",
         tags: ["eCTD", "Veeva Vault", "ICH M4", "21 CFR Part 11"],
         metrics: [
           { val: "100%", lbl: "Document traceability maintained" },
@@ -526,6 +527,84 @@ const CATALOG = [
           "Companies with paper-based or CD-ROM submission archives requiring digitization",
           "Post-M&A pharma integrations where inherited submission archives need consolidation",
           "Generics companies building digital dossiers from historical regulatory correspondence"
+        ]
+      },
+      {
+        id: "s5b",
+        name: "Clinical Trial Data Analysis",
+        desc: "AI-powered end-to-end analysis of clinical trial data — from protocol-driven statistical analysis plans through exploratory subgroup analysis, safety signal detection, and submission-ready outputs — accelerating time-to-insight across all trial phases.",
+        tags: ["CDISC", "SAP", "ICH E9", "FDA/EMA"],
+        metrics: [
+          { val: "60%", lbl: "Faster statistical analysis turnaround" },
+          { val: "Phase I–IV", lbl: "All trial phases supported" },
+          { val: "100%", lbl: "Audit-ready analysis traceability" },
+          { val: "Auto", lbl: "TLF generation from ADaM datasets" }
+        ],
+        workflow: [
+          { name: "SAP Review", sub: "Protocol & analysis plan alignment" },
+          { name: "Data QC", sub: "SDTM/ADaM dataset validation" },
+          { name: "Programming", sub: "AI-assisted TLF generation" },
+          { name: "Safety Analysis", sub: "AE, SAE & signal detection" },
+          { name: "Efficacy", sub: "Primary & secondary endpoints" },
+          { name: "Submission", sub: "CSR-ready outputs & datasets" }
+        ],
+        modules: [
+          { icon: "📊", color: "#EFF6FF", name: "Statistical Analysis Plan (SAP) Engine", desc: "AI parses the protocol and SAP to auto-generate analysis-ready programming specifications — mapping endpoints to ADaM datasets, defining analysis populations, and flagging ambiguities before programming begins.", tags: ["tg-blue", "tg-blue"], tagNames: ["SAP Automation", "ICH E9"] },
+          { icon: "📋", color: "#ECFDF5", name: "TLF Generation Platform", desc: "Automated generation of Tables, Listings, and Figures (TLFs) from validated ADaM datasets using pre-built, submission-tested templates — covering demographics, efficacy, safety, PK/PD, and subgroup analyses.", tags: ["tg-teal", "tg-teal", "tg-teal"], tagNames: ["ADaM", "SAS/R", "TLF Templates"] },
+          { icon: "⚠️", color: "#FFFBEB", name: "Safety Signal Detection", desc: "AI-driven adverse event analysis including MedDRA coding validation, disproportionality analysis, time-to-onset profiling, and automated CIOMS/MedWatch narrative generation — supporting pharmacovigilance and DSMB reporting.", tags: ["tg-amber", "tg-amber"], tagNames: ["MedDRA", "CIOMS"] },
+          { icon: "🔬", color: "#F5F3FF", name: "Exploratory & Subgroup Analysis", desc: "Automated subgroup analysis across pre-specified and exploratory cuts — with forest plots, interaction testing, and multiplicity-adjusted p-values — enabling rapid hypothesis generation for label expansion or enrichment strategies.", tags: ["tg-purple", "tg-gray"], tagNames: ["Subgroup Analysis", "Forest Plots"] },
+          { icon: "📝", color: "#FFF1F0", name: "CSR & Module 5 Outputs", desc: "AI-assisted Clinical Study Report drafting aligned to ICH E3 structure — auto-populating results sections from TLF outputs, flagging inconsistencies between text and tables, and generating submission-ready Module 5 packages.", tags: ["tg-coral", "tg-coral"], tagNames: ["ICH E3", "Module 5"] }
+        ],
+        standards: ["ICH E9(R1)", "ICH E3", "CDISC ADaM 2.1", "CDISC SDTM 3.3", "MedDRA", "FDA Statistical Guidance", "EMA Biostatistics Guidelines", "Pinnacle 21"],
+        delivery: [
+          { icon: "🔬", title: "Full-service Statistical Analysis", desc: "Our biostatistics and programming team delivers the complete analysis package — SAP review, TLFs, safety analysis, and CSR support." },
+          { icon: "🛠️", title: "Programming Platform License", desc: "License our TLF automation platform for your internal biostatistics team, with validated templates and ADaM-to-output pipelines." },
+          { icon: "📋", title: "Submission-ready Package", desc: "Your team provides ADaM datasets; we deliver the complete TLF package, reviewer guides, and Pinnacle 21 validation report." }
+        ],
+        clients: [
+          "Pharma and biotech companies running Phase II/III trials requiring rapid analysis turnaround",
+          "CROs building scalable statistical programming capacity for multiple sponsors",
+          "Companies preparing NDA/BLA or MAA submissions with tight regulatory timelines",
+          "Academic research organizations conducting investigator-initiated trials"
+        ]
+      },
+      {
+        id: "s5c",
+        name: "PLM / ERP Change Management",
+        desc: "AI-driven change management for Product Lifecycle Management and ERP system transitions — orchestrating data migration, process re-engineering, stakeholder alignment, and validated cutover across SAP, Oracle, Veeva, and other enterprise platforms in regulated industries.",
+        tags: ["SAP S/4HANA", "Oracle", "Veeva", "GxP Validated"],
+        metrics: [
+          { val: "40%", lbl: "Reduction in go-live risk" },
+          { val: "End-to-end", lbl: "Data migration + process change" },
+          { val: "GxP", lbl: "Validated cutover approach" },
+          { val: "Multi-system", lbl: "SAP, Oracle, Veeva & more" }
+        ],
+        workflow: [
+          { name: "Current State", sub: "Process & data landscape audit" },
+          { name: "Gap Analysis", sub: "Legacy vs target system delta" },
+          { name: "Data Migration", sub: "ETL design & validation" },
+          { name: "Process Design", sub: "SOP & workflow re-engineering" },
+          { name: "UAT & Validation", sub: "IQ/OQ/PQ & user acceptance" },
+          { name: "Cutover", sub: "Go-live & hypercare support" }
+        ],
+        modules: [
+          { icon: "🗺️", color: "#EFF6FF", name: "PLM/ERP Data Migration Engine", desc: "AI-powered extraction, transformation, and loading of master data (materials, BOMs, recipes, specifications, supplier records) from legacy PLM/ERP systems to SAP S/4HANA, Oracle Cloud, or Veeva Vault — with full data lineage and reconciliation reporting.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["SAP S/4HANA", "Oracle Cloud", "Veeva"] },
+          { icon: "🔄", color: "#ECFDF5", name: "Process Re-engineering & SOP Update", desc: "Systematic mapping of current-state business processes to target-system workflows — identifying gaps, redesigning SOPs, and generating updated work instructions aligned to the new system's capabilities and regulatory requirements.", tags: ["tg-teal", "tg-gray"], tagNames: ["SOP Redesign", "Process Mapping"] },
+          { icon: "✅", color: "#FFFBEB", name: "GxP Validation & Change Control", desc: "End-to-end validation of the ERP/PLM system change under GAMP 5 — including change impact assessment, validation strategy, IQ/OQ/PQ protocols, and regulatory change notification management for FDA/EMA-regulated environments.", tags: ["tg-amber", "tg-amber", "tg-amber"], tagNames: ["GAMP 5", "IQ/OQ/PQ", "Change Control"] },
+          { icon: "👥", color: "#F5F3FF", name: "Stakeholder & Training Management", desc: "AI-assisted change impact analysis by role, automated training needs assessment, and delivery of role-based training content — ensuring all affected users are prepared for go-live and adoption is tracked post-cutover.", tags: ["tg-purple", "tg-gray"], tagNames: ["Change Impact", "Training Delivery"] },
+          { icon: "📊", color: "#FFF1F0", name: "Cutover & Hypercare Command Center", desc: "Real-time cutover orchestration dashboard tracking data migration progress, validation sign-offs, go/no-go criteria, and post-go-live issue resolution — with escalation workflows and rollback decision support.", tags: ["tg-coral", "tg-coral"], tagNames: ["Cutover Management", "Hypercare"] }
+        ],
+        standards: ["GAMP 5 (2nd Edition)", "21 CFR Part 11", "EU Annex 11", "ICH Q10", "SAP GxP Guidelines", "FDA Process Validation Guidance", "ISO 9001:2015", "ISPE GAMP COP"],
+        delivery: [
+          { icon: "🏢", title: "Full Program Management", desc: "We lead the end-to-end PLM/ERP change program — data migration, process design, validation, training, and cutover — as your accountable delivery partner." },
+          { icon: "🔧", title: "Data Migration + Validation", desc: "Your SI handles system configuration; we own the data migration, GxP validation package, and regulatory change notifications." },
+          { icon: "📋", title: "Change Readiness Assessment", desc: "Rapid assessment of your organization's readiness for PLM/ERP change — identifying risks, gaps, and a prioritized remediation roadmap." }
+        ],
+        clients: [
+          "Pharma and medtech companies migrating from legacy ERP to SAP S/4HANA or Oracle Cloud",
+          "Organizations implementing Veeva Vault for quality, regulatory, or clinical operations",
+          "Companies undergoing post-M&A system consolidation requiring validated data migration",
+          "Manufacturers modernizing PLM infrastructure to support new product lines or markets"
         ]
       }
     ]
@@ -1378,6 +1457,131 @@ const CATALOG = [
           "Oncology centers needing NCCN-aligned treatment pathway support for complex regimen selection",
           "Specialty clinics managing complex multi-drug regimens in HIV, transplant, and rare disease populations",
           "Health systems building AI-augmented antimicrobial stewardship programs"
+        ]
+      }
+    ]
+  },
+  {
+    id: "cat6",
+    name: "Data Validation & Storing",
+    icon: "🗃️",
+    iconClass: "ci-6",
+    services: [
+      {
+        id: "sv1",
+        name: "GxP Data Integrity & Validation",
+        desc: "Comprehensive AI-powered platform for ensuring, auditing, and remediating data integrity across GxP systems — covering ALCOA+ compliance, 21 CFR Part 11 / Annex 11 controls, and continuous data quality monitoring for regulated environments.",
+        tags: ["ALCOA+", "21 CFR Part 11", "Annex 11", "Data Integrity"],
+        metrics: [
+          { val: "100%", lbl: "ALCOA+ compliance coverage" },
+          { val: "Real-time", lbl: "Data integrity monitoring" },
+          { val: "80%", lbl: "Reduction in manual audit effort" },
+          { val: "Auto", lbl: "Audit trail generation & review" }
+        ],
+        workflow: [
+          { name: "Assessment", sub: "System & data landscape audit" },
+          { name: "Risk Classify", sub: "GxP criticality scoring" },
+          { name: "Controls Design", sub: "ALCOA+ control implementation" },
+          { name: "Validation", sub: "IQ/OQ/PQ & data validation" },
+          { name: "Monitor", sub: "Continuous integrity checks" },
+          { name: "Remediate", sub: "Finding resolution & CAPA" }
+        ],
+        modules: [
+          { icon: "🔍", color: "#EFF6FF", name: "Data Integrity Audit Engine", desc: "Automated scanning of GxP systems (LIMS, MES, QMS, EHR) for data integrity violations — detecting backdated entries, unauthorized edits, missing audit trails, shared logins, and ALCOA+ gaps with evidence-grade reporting.", tags: ["tg-blue", "tg-blue"], tagNames: ["ALCOA+", "Audit Trail"] },
+          { icon: "⚖️", color: "#ECFDF5", name: "21 CFR Part 11 / Annex 11 Controls", desc: "Assessment and implementation of electronic records and electronic signature controls — covering access management, audit trail configuration, system validation status, and backup/recovery verification aligned to FDA and EMA requirements.", tags: ["tg-teal", "tg-teal"], tagNames: ["21 CFR Part 11", "EU Annex 11"] },
+          { icon: "📊", color: "#FFFBEB", name: "Data Quality Monitoring Dashboard", desc: "Real-time dashboards tracking data completeness, accuracy, consistency, and timeliness across all connected GxP systems — with configurable thresholds, automated alerts, and trend analysis for proactive quality management.", tags: ["tg-amber", "tg-gray"], tagNames: ["Data Quality KPIs", "Trend Analysis"] },
+          { icon: "🔗", color: "#F5F3FF", name: "Master Data Validation", desc: "Validation of critical master data objects (materials, specifications, methods, equipment records) against approved source documents — detecting discrepancies, version mismatches, and unauthorized changes across ERP, LIMS, and QMS systems.", tags: ["tg-purple", "tg-purple"], tagNames: ["Master Data", "Cross-system Validation"] },
+          { icon: "📋", color: "#FFF1F0", name: "Remediation & CAPA Management", desc: "AI-prioritized remediation roadmap for identified data integrity findings — with root cause analysis support, CAPA plan generation, effectiveness monitoring, and regulatory response documentation for FDA warning letter or inspection scenarios.", tags: ["tg-coral", "tg-coral"], tagNames: ["CAPA", "Regulatory Response"] }
+        ],
+        standards: ["ALCOA+", "21 CFR Part 11", "EU Annex 11", "GAMP 5", "FDA Data Integrity Guidance (2018)", "EMA Data Integrity Guidance (2016)", "PIC/S PI 041", "ICH Q9", "ISO 27001"],
+        delivery: [
+          { icon: "🔍", title: "Data Integrity Assessment", desc: "Rapid 4–6 week assessment of your GxP system landscape — delivering a risk-ranked findings report and remediation roadmap." },
+          { icon: "🔧", title: "Remediation Program", desc: "End-to-end remediation of identified data integrity gaps — controls implementation, revalidation, and regulatory response support." },
+          { icon: "📡", title: "Continuous Monitoring Service", desc: "Ongoing AI-powered data integrity monitoring with monthly compliance reports and real-time alerting for critical violations." }
+        ],
+        clients: [
+          "Pharma manufacturers under FDA warning letters or 483 observations related to data integrity",
+          "QC and QA teams building proactive data integrity programs ahead of regulatory inspections",
+          "CDMOs and CROs demonstrating data integrity compliance to sponsor clients",
+          "Companies implementing new GxP systems requiring validated data integrity controls from day one"
+        ]
+      },
+      {
+        id: "sv2",
+        name: "Regulated Data Warehouse & Archiving",
+        desc: "Design, build, and validate enterprise data warehouses and long-term archives for regulated industries — ensuring data is stored, indexed, retrievable, and compliant with FDA, EMA, and ICH retention requirements throughout its lifecycle.",
+        tags: ["21 CFR Part 11", "ICH E6", "Long-term Archive", "FAIR Data"],
+        metrics: [
+          { val: "15+ years", lbl: "Regulatory retention supported" },
+          { val: "FAIR", lbl: "Findable, Accessible, Interoperable, Reusable" },
+          { val: "99.99%", lbl: "Data availability SLA" },
+          { val: "Validated", lbl: "GxP-compliant storage infrastructure" }
+        ],
+        workflow: [
+          { name: "Requirements", sub: "Retention rules & data taxonomy" },
+          { name: "Architecture", sub: "Warehouse & archive design" },
+          { name: "Validation", sub: "IQ/OQ/PQ for storage systems" },
+          { name: "Migration", sub: "Data ingestion & indexing" },
+          { name: "Access Control", sub: "Role-based retrieval & audit" },
+          { name: "Lifecycle Mgmt", sub: "Retention, review & disposal" }
+        ],
+        modules: [
+          { icon: "🏛️", color: "#EFF6FF", name: "Regulatory Data Warehouse Design", desc: "Architecture and implementation of purpose-built data warehouses for clinical, quality, and regulatory data — with domain-specific data models, controlled vocabularies, and metadata schemas aligned to CDISC, HL7, and ICH standards.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["CDISC", "HL7 FHIR", "ICH"] },
+          { icon: "🗄️", color: "#ECFDF5", name: "Long-term Archive Platform", desc: "Validated long-term archiving solution for clinical trial data, batch records, regulatory submissions, and quality documents — with immutable storage, format migration management, and retrieval SLAs meeting FDA 21 CFR and ICH E6(R2) requirements.", tags: ["tg-teal", "tg-teal"], tagNames: ["Immutable Storage", "ICH E6(R2)"] },
+          { icon: "🔐", color: "#FFFBEB", name: "Access Control & Audit Trail", desc: "Role-based access control with full audit trail for all data access, retrieval, and modification events — supporting 21 CFR Part 11 electronic records requirements and providing defensible evidence for regulatory inspections.", tags: ["tg-amber", "tg-amber"], tagNames: ["RBAC", "21 CFR Part 11"] },
+          { icon: "🔄", color: "#F5F3FF", name: "Data Lifecycle Management", desc: "Automated enforcement of retention schedules, periodic review workflows, and disposition processes — ensuring data is retained for required periods, reviewed at defined intervals, and disposed of in a documented, compliant manner.", tags: ["tg-purple", "tg-gray"], tagNames: ["Retention Schedules", "Disposition"] },
+          { icon: "🔎", color: "#FFF1F0", name: "Search, Retrieval & Reporting", desc: "Enterprise search across archived data assets with faceted filtering, full-text search, and structured query capabilities — enabling rapid retrieval for regulatory requests, litigation holds, and internal audits with complete access logging.", tags: ["tg-coral", "tg-gray"], tagNames: ["Enterprise Search", "Regulatory Retrieval"] }
+        ],
+        standards: ["21 CFR Part 11", "ICH E6(R2)", "ICH E3", "FDA Electronic Records Guidance", "EU Annex 11", "CDISC Data Standards", "FAIR Data Principles", "ISO 27001", "ISO 15489 (Records Management)"],
+        delivery: [
+          { icon: "🏗️", title: "Build & Validate", desc: "We design, build, and deliver a fully validated regulated data warehouse or archive — including all IQ/OQ/PQ documentation." },
+          { icon: "☁️", title: "Cloud-hosted Managed Archive", desc: "Fully managed, validated archive-as-a-service on your preferred cloud — AWS GovCloud, Azure, or private cloud — with SLA-backed availability." },
+          { icon: "📋", title: "Architecture & Validation Consulting", desc: "Your team builds the infrastructure; we provide architecture guidance, validation strategy, and the complete regulatory documentation package." }
+        ],
+        clients: [
+          "Pharma companies archiving completed clinical trial data packages for 15+ year regulatory retention",
+          "Companies building centralized quality data warehouses to support multi-site operations",
+          "Organizations responding to FDA requests for rapid retrieval of historical study data",
+          "Post-M&A integrations requiring consolidation of inherited data archives into a single compliant repository"
+        ]
+      },
+      {
+        id: "sv3",
+        name: "Product R&D Data Management",
+        desc: "Unified AI-powered data management platform for pharmaceutical and medtech R&D — connecting experimental data, formulation records, analytical results, and study outputs into a single governed, searchable, and FAIR-compliant research data ecosystem.",
+        tags: ["ELN Integration", "FAIR Data", "R&D Data Fabric", "ICH Q10"],
+        metrics: [
+          { val: "FAIR", lbl: "Research data principles enforced" },
+          { val: "Single source", lbl: "Of truth across R&D systems" },
+          { val: "50%", lbl: "Reduction in data retrieval time" },
+          { val: "Auto", lbl: "Metadata capture & lineage tracking" }
+        ],
+        workflow: [
+          { name: "Discovery", sub: "R&D data landscape mapping" },
+          { name: "Ontology", sub: "Domain data model & taxonomy" },
+          { name: "Integration", sub: "ELN, LIMS, instruments connected" },
+          { name: "Governance", sub: "Ownership, quality & access rules" },
+          { name: "Search & Reuse", sub: "Federated search & data reuse" },
+          { name: "Compliance", sub: "IP protection & regulatory readiness" }
+        ],
+        modules: [
+          { icon: "🔬", color: "#EFF6FF", name: "R&D Data Integration Hub", desc: "Connects electronic lab notebooks (ELN), LIMS, instrument data systems, formulation databases, and analytical platforms into a unified data fabric — with automated metadata capture, data lineage tracking, and cross-system search.", tags: ["tg-blue", "tg-blue", "tg-blue"], tagNames: ["ELN", "LIMS", "Instruments"] },
+          { icon: "🧬", color: "#ECFDF5", name: "Scientific Data Ontology & Taxonomy", desc: "Domain-specific ontologies for pharmaceutical R&D data — covering compounds, formulations, analytical methods, biological assays, and study designs — enabling consistent data classification, cross-study comparison, and AI-ready datasets.", tags: ["tg-teal", "tg-teal"], tagNames: ["Ontology", "FAIR Data"] },
+          { icon: "🤖", color: "#FFFBEB", name: "AI-assisted Data Curation", desc: "Automated data quality checks, duplicate detection, unit harmonization, and metadata enrichment across R&D datasets — reducing the manual curation burden on scientists and ensuring data is analysis-ready from point of capture.", tags: ["tg-amber", "tg-gray"], tagNames: ["Data Curation", "Quality Checks"] },
+          { icon: "🔐", color: "#F5F3FF", name: "IP Protection & Access Governance", desc: "Role-based access controls, data classification (confidential, restricted, public), and IP protection workflows — ensuring sensitive compound data, formulation IP, and pre-competitive research are protected while enabling appropriate collaboration.", tags: ["tg-purple", "tg-purple"], tagNames: ["IP Protection", "Access Governance"] },
+          { icon: "📈", color: "#FFF1F0", name: "R&D Analytics & Knowledge Mining", desc: "AI-powered analytics across the R&D data ecosystem — surfacing structure-activity relationships, formulation trends, analytical method performance patterns, and cross-project learnings to accelerate decision-making and avoid repeated experiments.", tags: ["tg-coral", "tg-gray"], tagNames: ["SAR Analytics", "Knowledge Mining"] }
+        ],
+        standards: ["FAIR Data Principles", "ICH Q10", "ICH Q8(R2)", "CDISC SEND", "OECD QSAR Guidelines", "ISO 11179 (Metadata)", "21 CFR Part 11", "ELN Best Practices (SLAS)"],
+        delivery: [
+          { icon: "🏗️", title: "R&D Data Platform Build", desc: "End-to-end design and implementation of your R&D data management platform — integrations, ontology, governance, and search." },
+          { icon: "🔌", title: "Integration & Connectivity", desc: "Connect your existing ELN, LIMS, and instrument systems into a unified data fabric without replacing your current tools." },
+          { icon: "🎓", title: "Data Governance Program", desc: "Establish data ownership, quality standards, and governance processes for your R&D data — with training and change management included." }
+        ],
+        clients: [
+          "Pharma R&D organizations managing large volumes of experimental data across multiple programs",
+          "Medtech companies building connected product development data ecosystems",
+          "CDMOs and CROs offering data management as a value-added service to clients",
+          "Biotech companies preparing R&D data assets for regulatory submissions or partnership due diligence"
         ]
       }
     ]
